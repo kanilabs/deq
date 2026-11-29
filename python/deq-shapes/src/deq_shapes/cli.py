@@ -321,7 +321,7 @@ def _targets(
 def _write_new(path: str, data: bytes) -> None:
     """Create `path` exclusively (never through an existing file or link) and write `data`."""
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
-    with os.fdopen(os.open(path, flags, 0o666), "wb") as fh:
+    with os.fdopen(os.open(path, flags, 0o644), "wb") as fh:
         fh.write(data)
 
 
