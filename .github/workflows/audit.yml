@@ -27,3 +27,38 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: docker compose run --rm --build ci
+
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Public registry rules, no account or token; the Python 3.7 rules do not apply (3.12+).
+      - name: Scan
+        uses: docker://semgrep/semgrep@sha256:cc1b68266f267878b39739373ea9985b9a78e5d64497dd875c8de100b22695ed # 1.184.0
+        with:
+          args: >-
+            semgrep scan --error --metrics=off
+            --config p/default --config p/github-actions --config p/dockerfile
+            --exclude-rule python.lang.compatibility.python37.python37-compatibility-importlib2
+
+  trivy:
+    name: Trivy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Lockfiles, Dockerfiles and committed secrets; fails on any high or critical finding.
+      - name: Scan
+        uses: docker://aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb # 0.76.2
+        with:
+          args: >-
+            fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --exit-code 1
+            --skip-dirs node_modules --skip-dirs target --skip-dirs .venv .

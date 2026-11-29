@@ -14,6 +14,11 @@ minimumReleaseAge: 10080
 savePrefix: ""
 # Fail on wrong Node version.
 engineStrict: true
+# Transitive dependencies may only come from the registry (no git or tarball URLs).
+blockExoticSubdeps: true
+# Refuse a version whose publishing evidence (provenance, trusted publisher) is weaker than an
+# earlier version's.
+trustPolicy: no-downgrade
 
 overrides:
   # GHSA-g3hv-75wg-m249 (ReDoS-style DoS): ESLint 10.14 pins minimatch ^10, fix is only in 11.x.
