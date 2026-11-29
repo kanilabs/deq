@@ -4,6 +4,23 @@
  * from core's renderer, which escapes every attribute and text value.
  */
 const SVG_NS = "http://www.w3.org/2000/svg";
+/** The elements the renderers write; markup with anything else is refused. */
+const ELEMENTS: ReadonlySet<string> = new Set([
+  "svg",
+  "g",
+  "title",
+  "desc",
+  "path",
+  "rect",
+  "circle",
+  "ellipse",
+  "line",
+  "polyline",
+  "polygon",
+]);
+/** Event handlers, links and styles never come from the renderers. */
+const UNSAFE_NAME = /^(?:on|href$|style$)/iu;
+const UNSAFE_VALUE = /url\(|javascript:/iu;
 
 /** Parse an SVG document string into an element owned by `document`, or undefined. */
 export function parseSvg(markup: string): SVGSVGElement | undefined {
@@ -11,7 +28,12 @@ export function parseSvg(markup: string): SVGSVGElement | undefined {
   const root = doc.documentElement;
   if (root.namespaceURI !== SVG_NS || root.localName !== "svg") return undefined;
   if (doc.getElementsByTagName("parsererror").length > 0) return undefined;
-  if (root.querySelector("script, foreignObject")) return undefined;
+  for (const el of [root, ...Array.from(root.querySelectorAll("*"))]) {
+    if (el.namespaceURI !== SVG_NS || !ELEMENTS.has(el.localName)) return undefined;
+    for (const attr of Array.from(el.attributes)) {
+      if (UNSAFE_NAME.test(attr.localName) || UNSAFE_VALUE.test(attr.value)) return undefined;
+    }
+  }
   return document.importNode(root, true) as unknown as SVGSVGElement;
 }
 

@@ -42,9 +42,10 @@ _NUM: Final = r"[0-9]+(?:\.[0-9]+)?"
 _META: Final = re.compile(
     rf'<svg [^>]*?data-deq-leet="(latin|sorani) (basic|advanced|full) ({_NUM}) ({_NUM})"'
 )
+# The inner part never crosses the next glyph group, which keeps unclosed groups linear.
 _GROUP: Final = re.compile(
     rf'<g data-layer="c[0-9]+" transform="translate\((-?{_NUM}) (-?{_NUM})\)"'
-    rf'(?: color="[^"<>]*" stroke="currentColor")?>(.*?)</g>',
+    rf'(?: color="[^"<>]*" stroke="currentColor")?>((?:(?!<g data-layer=).)*?)</g>',
     re.DOTALL,
 )
 

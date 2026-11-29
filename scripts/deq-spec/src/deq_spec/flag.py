@@ -73,7 +73,8 @@ def check(data: dict[str, Any], root: Path) -> list[str]:
         return [f"reference file {src['file']} is larger than {MAX_SVG_BYTES} bytes"]
     if hashlib.sha256(raw).hexdigest() != src["sha256"]:
         return [f"reference file {src['file']}: sha256 does not match"]
-    if hashlib.sha1(raw, usedforsecurity=False).hexdigest() != src["sha1"]:
+    # The source publishes SHA-1 only; the sha256 above is the integrity check.
+    if hashlib.sha1(raw, usedforsecurity=False).hexdigest() != src["sha1"]:  # nosemgrep
         errors.append("reference sha1 does not match")
 
     svg = ET.fromstring(raw)  # noqa: S314 - trusted: hash-pinned file

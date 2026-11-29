@@ -21,8 +21,9 @@ export function generate(): Map<string, string> {
   const index = [`// ${HEADER}`];
   for (const [id, icon] of Object.entries(icons)) {
     const c = iconComponentName(id);
+    // Build-time template from catalog ids, not user input.
     files.set(
-      `${c}.svelte`,
+      `${c}.svelte`, // nosemgrep
       [
         `<!-- ${HEADER} -->`,
         "<!--",
