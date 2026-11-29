@@ -5,13 +5,13 @@
 
 ## Context
 
-Phase 4 builds `@0xdolan/deq-exporters`: every format in PRD §8.6 from one call, with named layers kept where the format has them. The PRD suggested pdf-lib and svg2pdf.js for PDF. Those libraries need a DOM (svg2pdf.js) or a large general-purpose writer (pdf-lib), and neither writes EPS. The layered files must open with their layers in Inkscape, Illustrator and Photoshop, and that must be checked automatically where possible.
+Phase 4 builds `@0xdolan/deq-exporters`: every planned format from one call, with named layers kept where the format has them. The original plan suggested pdf-lib and svg2pdf.js for PDF. Those libraries need a DOM (svg2pdf.js) or a large general-purpose writer (pdf-lib), and neither writes EPS. The layered files must open with their layers in Inkscape, Illustrator and Photoshop, and that must be checked automatically where possible.
 
 ## Decision
 
 - **One entry point.** `exportShapes(format, items, options)` returns `ExportFile[]` (`name`, `mediaType`, `data`). Items are catalog ids, `{ shape, name?, params?, options? }` or compositions `{ parts, name? }`, at most 512 per call. Options are a valibot strict object; anything unknown is an `INVALID_OPTIONS` `DeqError`. File names are unique, compared without case, so archives work on case-insensitive file systems.
 - **Geometry comes from core.** Core now exports `prepare` (validated options plus flat, layered geometry) and `svgDocument`, so exporters never re-implement expansion or option handling. Vector writers read the same `Prepared` value through `buildDrawing`, which mirrors core's paint rules (fill only on closed outlines, dots filled, layer colours, opacities, absolute stroke width, rotation and flips).
-- **Own PDF and EPS writer** (deviation from the PRD). About 250 lines (plus the shared `drawing.ts`) turn a `Drawing` into a PDF 1.7 file or an EPSF-3.0 file:
+- **Own PDF and EPS writer** (deviation from the original plan). About 250 lines (plus the shared `drawing.ts`) turn a `Drawing` into a PDF 1.7 file or an EPSF-3.0 file:
   - one Optional Content Group per layer, listed in `/OCProperties` with `/PageMode /UseOC`, so viewers show a layers panel;
   - RGB or naive CMYK (`K = 1 − max(R, G, B)`); exact ICC conversion is left to print tools;
   - opacity through `ExtGState` (`/CA`, `/ca`); EPS has no transparency, so opacity is dropped there and the README says so;

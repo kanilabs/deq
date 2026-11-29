@@ -1,4 +1,4 @@
-/** Render options (PRD §8.1), their defaults and runtime validation. */
+/** Render options, their defaults and runtime validation. */
 import * as v from "valibot";
 
 import { DeqError } from "./errors.js";

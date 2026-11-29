@@ -1,6 +1,6 @@
 import { defineConfig } from "vitest/config";
 
-/** Shared Vitest settings; every package extends this. Coverage gates follow PRD §11. */
+/** Shared Vitest settings; every package extends this. Coverage gates: 95% lines, functions and statements, 90% branches. */
 export default defineConfig({
   test: {
     include: ["src/**/*.test.ts", "test/**/*.test.ts"],

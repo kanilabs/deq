@@ -8,7 +8,7 @@ Every image and animation in [`assets/source-manifest.json`](../../assets/source
 
 Totals: 49 assets. 24 confirmed, 15 inferred, 10 unknown.
 
-Every asset has the rights value `owner-permission`, based on the owner's statement that they may use these images, except `elder-man-tattooed-hands-01`, which is `cc-by-nc-sa-2.0` (the licence on its Flickr page: credit the author, non-commercial use, share alike). The site must show each credit as recorded here (PRD §8.12).
+Every asset has the rights value `owner-permission`, based on the owner's statement that they may use these images, except `elder-man-tattooed-hands-01`, which is `cc-by-nc-sa-2.0` (the licence on its Flickr page: credit the author, non-commercial use, share alike). The site must show each credit as recorded here.
 
 ## Confirmed
 

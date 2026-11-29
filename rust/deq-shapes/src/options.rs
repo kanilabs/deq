@@ -1,4 +1,4 @@
-//! Render options (PRD §8.1), their defaults and runtime validation.
+//! Render options, their defaults and runtime validation.
 //!
 //! Options are JSON objects with the same camelCase names as the TypeScript reference, so one
 //! options object works in every port: `{"size": 48, "strokeWidth": 1.5, "params": {"rays": 9}}`.

@@ -24,7 +24,7 @@ const PAGES = [
   "sources/",
   "showcase/",
 ];
-/** PRD §10: JavaScript on non-Studio pages, gzipped. */
+/** Budget: JavaScript on non-Studio pages, gzipped. */
 const JS_BUDGET = 50 * 1024;
 
 /** Collect CSP violations reported by the page. */

@@ -1,6 +1,6 @@
 /**
  * The Studio document: shapes placed on an infinite canvas, each with its own render
- * options (PRD §8.1, §8.5). Framework-free so it can be unit-tested and reused by the
+ * options. Framework-free so it can be unit-tested and reused by the
  * share-URL and export code. Every document that enters the Studio (local autosave,
  * shared links, imports) goes through {@link parseDoc}.
  */

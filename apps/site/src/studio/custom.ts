@@ -2,7 +2,7 @@
  * Custom shapes (Phase 8c): shapes users compose in the Studio shape editor. A custom
  * shape is stored as a small definition (id, version, name, primitives) whose primitives
  * are a subset of the spec format, so core renders it like a catalog shape and it exports
- * as spec JSON (PRD §8.5). Every definition that enters the Studio (IndexedDB, designs,
+ * as spec JSON. Every definition that enters the Studio (IndexedDB, designs,
  * imported files) goes through {@link parseCustomDef}.
  */
 import {
