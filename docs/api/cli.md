@@ -182,6 +182,7 @@ A command-line flag with its choices resolved.
 - `type: FlagType`
 - `value?: string`
 - `choices?: readonly string[]`
+- `maxItems?: number`: Most items a `list` or `intlist` flag takes.
 - `default?: string`
 - `complete?: string`
 - `option?: string`

@@ -180,8 +180,8 @@ def _check_parameter(path: str, p: Any) -> None:
             raise _fail(f"{path}.default", "must be true or false")
     elif t == "enum":
         values = p.get("values")
-        if not _is_str_list(values) or not values:
-            raise _fail(f"{path}.values", "must be a non-empty list of strings")
+        if not _is_str_list(values) or not values or len(values) > _MAX_RANGE:
+            raise _fail(f"{path}.values", "must be a non-empty list of at most 64 strings")
         if p.get("default") not in values or not isinstance(p.get("default"), str):
             raise _fail(f"{path}.default", "must be one of the values")
     else:

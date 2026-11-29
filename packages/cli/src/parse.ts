@@ -52,6 +52,9 @@ function convert(flag: Flag, raw: string, command: string): FlagValue {
     case "list":
     case "intlist": {
       const items = raw.split(",");
+      if (flag.maxItems !== undefined && items.length > flag.maxItems) {
+        fail(`lists more than ${String(flag.maxItems)} items`);
+      }
       // A list without choices (colours, shape ids) is free text and may repeat items.
       if (flag.type === "list" && flag.choices === undefined) return items;
       const seen = new Set<string>();

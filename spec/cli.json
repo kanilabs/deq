@@ -1,5 +1,5 @@
 {
-  "$comment": "The shared interface of the three deq CLIs (Node, Python, Rust; PRD 8.9, ADR 0011). packages/cli/scripts/generate.ts turns it into help texts and shell completions for every port. Flag types: bool, string, number, int, choice, list (comma separated; with choices, each item at most once), intlist, pair (name=value, repeatable).",
+  "$comment": "The shared interface of the three deq CLIs (Node, Python, Rust; ADR 0011). packages/cli/scripts/generate.ts turns it into help texts and shell completions for every port. Flag types: bool, string, number, int, choice, list (comma separated; with choices, each item at most once), intlist, pair (name=value, repeatable).",
   "name": "deq",
   "summary": "Draw Deq shapes, traditional Kurdish tattoo motifs, as SVG, PDF and images.",
   "globalFlags": [
@@ -266,8 +266,9 @@
           "name": "sizes",
           "type": "intlist",
           "value": "list",
+          "maxItems": 16,
           "default": "24",
-          "help": "Comma-separated sizes in px. Default 24."
+          "help": "Comma-separated sizes in px, at most 16. Default 24."
         },
         {
           "name": "out",

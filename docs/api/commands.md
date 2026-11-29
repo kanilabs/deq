@@ -117,7 +117,7 @@ deq export [<shape...>] [options]
 | --- | --- |
 | `--all` | Export every shape in the catalog. |
 | `--format <list>` | Comma-separated formats. Default svg. Values: svg, svg-layered, svg-sprite, html, jsx, tsx, vue, svelte, data-uri, css-background, css-mask, pdf, ai, eps, png, jpg, webp, avif, ico, favicon, psd, figma, spec-json. |
-| `--sizes <list>` | Comma-separated sizes in px. Default 24. |
+| `--sizes <list>` | Comma-separated sizes in px, at most 16. Default 24. |
 | `--out <dir>` | Output directory; files go to <dir>/<format>/<size>/. Default the current directory. |
 | `--color <color>` | Stroke and dot colour (any CSS colour). Default currentColor. |
 | `--stroke-width <n>` | Stroke width in grid units, 0.05 to 12. Default 2. |
