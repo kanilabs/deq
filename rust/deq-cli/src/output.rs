@@ -79,10 +79,41 @@ pub fn write_all(targets: &[File], force: bool) -> Result<(), CliError> {
         t.path
             .parent()
             .map_or(Ok(()), std::fs::create_dir_all)
-            .and_then(|()| std::fs::write(&t.path, &t.data))
+            .and_then(|()| write_file(&t.path, &t.data, force))
             .map_err(|e| CliError::Io(format!("cannot write {}: {}", t.display, errno(&e))))?;
     }
     Ok(())
+}
+
+/// Create `path` exclusively (never through an existing file or link) and write `data`.
+fn write_new(path: &std::path::Path, data: &[u8]) -> std::io::Result<()> {
+    use std::io::Write as _;
+    std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)?
+        .write_all(data)
+}
+
+/// Write one target: exclusively, or with `force` through a temporary file and a rename, so
+/// a link created after the checks in [`write_all`] is never followed.
+fn write_file(path: &std::path::Path, data: &[u8], force: bool) -> std::io::Result<()> {
+    static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    if !force {
+        return write_new(path, data);
+    }
+    let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.subsec_nanos());
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(format!(".{}-{nanos:x}-{n}.tmp", std::process::id()));
+    let tmp = std::path::PathBuf::from(tmp);
+    let result = write_new(&tmp, data).and_then(|()| std::fs::rename(&tmp, path));
+    if result.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+    result
 }
 
 /// Write command output: to stdout for `--out -`, else to files (see [`write_all`]).

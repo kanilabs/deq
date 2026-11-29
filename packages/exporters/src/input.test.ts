@@ -39,7 +39,8 @@ describe("data items", () => {
     expect(svg?.data).toBe(`${renderShapeData(custom, {})}\n`);
   });
 
-  it("work in every format", async () => {
+  // All 23 formats, the WASM rasterisers included: slow when every package tests at once.
+  it("work in every format", { timeout: 30_000 }, async () => {
     for (const format of FORMATS) {
       const files = await exportShapes(format, [{ data: custom }]);
       expect(files.length, format).toBeGreaterThan(0);

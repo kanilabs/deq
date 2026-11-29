@@ -5,7 +5,7 @@
 
 ## Context
 
-Phase 6 ships the renderer in Python and Rust and a `deq` command-line tool in all three languages (PRD §8.9). The ports must produce the same output as `@0xdolan/deq-core`, and the three CLIs must look and behave the same: help, messages, exit codes and files. The Node exporters write 23 formats, several through large JavaScript or WASM libraries (ag-psd, jSquash, resvg-js) with no equal in Python or Rust.
+Phase 6 ships the renderer in Python and Rust and a `deq` command-line tool in all three languages. The ports must produce the same output as `@0xdolan/deq-core`, and the three CLIs must look and behave the same: help, messages, exit codes and files. The Node exporters write 23 formats, several through large JavaScript or WASM libraries (ag-psd, jSquash, resvg-js) with no equal in Python or Rust.
 
 ## Decision
 

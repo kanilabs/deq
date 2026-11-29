@@ -1,4 +1,4 @@
-# Local services. Later phases add `site`, `docs`, `fonts` and `deb` (PRD §13).
+# Local services. Later phases add `site`, `docs`, `fonts` and `deb`.
 services:
   ci:
     # One-shot job: runs `just ci` in a clean, pinned toolchain and exits.

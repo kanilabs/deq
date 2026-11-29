@@ -2,7 +2,8 @@
  * The `deq` commands (ADR 0011). `main` never exits the process: it returns the exit
  * code, so tests can run it in-process against a temporary directory.
  */
-import { lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 
 import { DeqError, getShape, listCategories, listShapes, renderFlag } from "@0xdolan/deq-core";
@@ -119,7 +120,11 @@ function targets(io: Io, files: readonly OutFile[], out: string | undefined): Ta
   });
 }
 
-/** Write every target, refusing to overwrite (or to follow links) before writing any. */
+/**
+ * Write every target, refusing to overwrite (or to follow links) before writing any. New
+ * files are created exclusively and `--force` replaces through a temporary file, so a link
+ * created after the check is never followed.
+ */
 function writeAll(list: readonly Target[], force: boolean): void {
   for (const t of list) {
     const st = lstat(t.path);
@@ -130,7 +135,18 @@ function writeAll(list: readonly Target[], force: boolean): void {
   for (const t of list) {
     try {
       mkdirSync(dirname(t.path), { recursive: true });
-      writeFileSync(t.path, t.data);
+      if (force) {
+        const tmp = `${t.path}.${randomBytes(6).toString("hex")}.tmp`;
+        try {
+          writeFileSync(tmp, t.data, { flag: "wx" });
+          renameSync(tmp, t.path);
+        } catch (error) {
+          rmSync(tmp, { force: true });
+          throw error;
+        }
+      } else {
+        writeFileSync(t.path, t.data, { flag: "wx" });
+      }
     } catch (error) {
       const code = (error as { code?: string }).code ?? "error";
       throw new IoError(`cannot write ${t.display}: ${code}`);

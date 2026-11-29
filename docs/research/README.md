@@ -1,6 +1,6 @@
 # Phase 1 research
 
-Phase 1 organises and credits the source knowledge and images that Deq builds on (PRD §15).
+Phase 1 organises and credits the source knowledge and images that Deq builds on.
 
 | File                                                               | Contents                                                                                                            |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
@@ -15,7 +15,7 @@ Phase 1 organises and credits the source knowledge and images that Deq builds on
 - Every URL in the owner's link list was fetched once, with an honest user agent (`deq-research/0.1`). Pages that refused automated clients were not retried and not worked around. They are recorded as `blocked`, for the owner to read in a browser.
 - Dead or moved pages were read from their Wayback Machine snapshots (`archived`). Nothing was submitted to Save Page Now, by owner decision.
 - YouTube: title and channel come from oEmbed. Descriptions and transcripts were not retrieved, so the status is `partial`.
-- Instagram: only the public profile header was read, because posts need a login (`partial`). PRD §8.12 says to link Instagram, not embed it.
+- Instagram: only the public profile header was read, because posts need a login (`partial`). The site links Instagram, it does not embed it.
 
 ## URL status
 

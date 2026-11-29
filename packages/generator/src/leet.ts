@@ -143,8 +143,9 @@ const META = new RegExp(
   `^<svg [^>]*?data-deq-leet="(latin|sorani) (basic|advanced|full) (${NUM}) (${NUM})"`,
   "u",
 );
+// The inner part never crosses the next glyph group, which keeps unclosed groups linear.
 const GROUP = new RegExp(
-  `<g data-layer="c[0-9]+" transform="translate\\((-?${NUM}) (-?${NUM})\\)"(?: color="[^"<>]*" stroke="currentColor")?>([^]*?)</g>`,
+  `<g data-layer="c[0-9]+" transform="translate\\((-?${NUM}) (-?${NUM})\\)"(?: color="[^"<>]*" stroke="currentColor")?>((?:(?!<g data-layer=)[^])*?)</g>`,
   "gu",
 );
 

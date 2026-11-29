@@ -1,4 +1,4 @@
-/** Library search: names in all three languages, aliases and tags (PRD §8.5). */
+/** Library search: names in all three languages, aliases and tags. */
 import type { ShapeData } from "@0xdolan/deq-core";
 
 /** Lower-case, strip Latin diacritics (ê → e, î → i), and unify Arabic-script variants. */

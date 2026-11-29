@@ -69,7 +69,7 @@ _deq() {
       _arguments -S \
         '--all[Export every shape in the catalog]' \
         '--format[Comma-separated formats]:list:(svg svg-layered svg-sprite html jsx tsx vue svelte data-uri css-background css-mask pdf ai eps png jpg webp avif ico favicon psd figma spec-json)' \
-        '--sizes[Comma-separated sizes in px]:list: ' \
+        '--sizes[Comma-separated sizes in px, at most 16]:list: ' \
         '--out[Output directory; files go to <dir>/<format>/<size>/]:dir:_files -/' \
         '--color[Stroke and dot colour (any CSS colour)]:color: ' \
         '--stroke-width[Stroke width in grid units, 0.05 to 12]:n: ' \

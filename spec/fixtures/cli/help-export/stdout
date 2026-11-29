@@ -12,7 +12,8 @@ Options:
                                 vue, svelte, data-uri, css-background, css-mask,
                                 pdf, ai, eps, png, jpg, webp, avif, ico,
                                 favicon, psd, figma, spec-json.
-      --sizes <list>            Comma-separated sizes in px. Default 24.
+      --sizes <list>            Comma-separated sizes in px, at most 16. Default
+                                24.
       --out <dir>               Output directory; files go to
                                 <dir>/<format>/<size>/. Default the current
                                 directory.

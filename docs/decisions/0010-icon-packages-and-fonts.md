@@ -5,7 +5,7 @@
 
 ## Context
 
-Phase 5 ships the shapes as everyday icons: a data package, components for React, Vue and Svelte, a custom element with a CDN build, a sprite, and icon fonts (static, variable and colour) per PRD §8.7 and §8.8. Every output must look like core's `render`, stay small in bundles, and be checked automatically. The fonts must pass fontbakery with no FAILs and install on Linux.
+Phase 5 ships the shapes as everyday icons: a data package, components for React, Vue and Svelte, a custom element with a CDN build, a sprite, and icon fonts (static, variable and colour). Every output must look like core's `render`, stay small in bundles, and be checked automatically. The fonts must pass fontbakery with no FAILs and install on Linux.
 
 ## Decision
 
@@ -23,7 +23,7 @@ Phase 5 ships the shapes as everyday icons: a data package, components for React
 - **Built with fontTools in Python** (`scripts/deq-fonts`, private): `fonttools[woff]` 4.68.0 and `skia-pathops` 0.9.2 for overlap removal. The geometry comes from core (`expand`) through `pnpm --filter @0xdolan/deq-icons font-data`, so fonts never re-implement shape logic.
 - **Outlines.** Every stroke becomes overlapping simple contours: a round-capped capsule per line segment, a ring per circle, a round-capped band per arc, dots as filled circles. Curves in paths are flattened to fixed piece counts. Points depend linearly on the stroke width and the contour structure never does, so masters interpolate exactly. The 24-unit canvas maps to a 960-unit em (40 units per canvas unit), baseline at canvas row 19.
 - **Static** `DeqIcons-Regular` (OTF with CFF, TTF, WOFF2) at stroke 2, overlaps removed.
-- **Variable** `DeqIcons[DOTS,wght]`: masters at `wght` 100, 400 and 900 (stroke 0.5, 2, 3) and `DOTS` 50 and 200 (dot radius in percent), with overlapping contours flagged (`OVERLAP_SIMPLE`), nine named instances and a STAT table. A custom `DOTS` axis follows the PRD's suggestion.
+- **Variable** `DeqIcons[DOTS,wght]`: masters at `wght` 100, 400 and 900 (stroke 0.5, 2, 3) and `DOTS` 50 and 200 (dot radius in percent), with overlapping contours flagged (`OVERLAP_SIMPLE`), nine named instances and a STAT table. A custom `DOTS` axis follows the original plan.
 - **Colour** `DeqIconsColor-Regular`: COLRv1 (`PaintColrLayers` of `PaintGlyph` + `PaintSolid`) with one layer glyph per shape layer, three CPAL palettes (Light, Dark, Monochrome) in flag colours, and an OT-SVG table in the light palette as the fallback.
 - **Code points and ligatures.** Private Use Area code points from U+E000 live in `fonts/codepoints.json`; a value is never changed or reused, and new shapes take the next free one. Ligatures map ids, then aliases, then ASCII Kurmanji names to glyphs (the first shape in catalog order wins a shared name) through one lookup used by both `liga` and `calt`. Capitals map to the lowercase letter glyphs, so `Roj` also ligates. Monoline letters a–z, 0–9 and `-` keep unfinished names readable.
 - **License:** GPL-3.0-or-later with the GPL Font Exception (`fonts/LICENSE.md`), chosen by the owner, so documents and sites that embed the fonts are not covered by the GPL.

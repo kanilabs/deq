@@ -112,7 +112,7 @@
     "custom": {
       "group": "social",
       "status": "partial",
-      "notes": "Profile metadata only (Amed; links @_serperjin_; tagged posts include Fatma Temel). Posts need a login. Link, do not embed (PRD §8.12)."
+      "notes": "Profile metadata only (Amed; links @_serperjin_; tagged posts include Fatma Temel). Posts need a login. Link, do not embed."
     }
   },
   {
@@ -315,7 +315,7 @@
     "custom": {
       "group": "video",
       "status": "partial",
-      "notes": "Channel page; link it (PRD §8.12). Video list not enumerated."
+      "notes": "Channel page; link it. Video list not enumerated."
     }
   },
   {

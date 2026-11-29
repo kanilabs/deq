@@ -46,6 +46,10 @@ test:
     uv run deq-spec lint
     cargo test --workspace --locked
 
+# Rust line coverage gate (needs `cargo install cargo-llvm-cov --version 0.9.1 --locked`)
+rust-coverage:
+    cargo llvm-cov --workspace --locked --fail-under-lines 90 --summary-only
+
 # Exporter tests that need Inkscape 1.4+ and Ghostscript (fails if either is missing)
 test-tools:
     DEQ_REQUIRE_TOOLS=1 pnpm exec turbo run test --filter=@0xdolan/deq-exporters

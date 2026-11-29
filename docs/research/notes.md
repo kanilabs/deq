@@ -1,6 +1,6 @@
 # Research notes
 
-Key facts from the Phase 1 sources, grouped by the story chapters in PRD §8.12. Each fact cites source ids from [`content/sources.json`](../../content/sources.json) in square brackets. These are notes for writing the story, not story text. Where sources disagree, both versions are kept and the disagreement is listed at the end.
+Key facts from the Phase 1 sources, grouped by the planned story chapters. Each fact cites source ids from [`content/sources.json`](../../content/sources.json) in square brackets. These are notes for writing the story, not story text. Where sources disagree, both versions are kept and the disagreement is listed at the end.
 
 Accessed 2026-11-08. For the status of each URL, see [README.md](README.md#url-status).
 

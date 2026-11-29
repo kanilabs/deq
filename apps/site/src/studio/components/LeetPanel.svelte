@@ -253,7 +253,7 @@
         <p>{t("studio.leet.decode.body")}</p>
         <label class="field" for={`${id}-paste`}>
           {t("studio.leet.decode.paste")}
-          <textarea id={`${id}-paste`} rows="3" spellcheck="false" bind:value={pasted}></textarea>
+          <textarea id={`${id}-paste`} rows="3" spellcheck="false" maxlength={MAX_DECODE_INPUT} bind:value={pasted}></textarea>
         </label>
         <div class="row">
           <button type="button" data-action="decode" disabled={pasted.trim() === ""} onclick={() => decode(pasted)}

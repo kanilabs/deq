@@ -1,5 +1,5 @@
 /**
- * Multi-shape operations (PRD §8.5): groups, align, distribute and layer order. Pure
+ * Multi-shape operations: groups, align, distribute and layer order. Pure
  * functions over item lists so they can be unit-tested; the store records history.
  *
  * Groups are flat: items that share a `group` id select, move, align and reorder as one
