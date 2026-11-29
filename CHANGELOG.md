@@ -5,6 +5,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Audit reports: the security review in `docs/security/`, and dependency, accessibility, performance, test, documentation and known-limits reports in `docs/audits/` (ADR 0025).
+- Semgrep and Trivy scans in the daily audit workflow.
+- Rust coverage gate: `cargo llvm-cov` fails below 90% lines in CI and in `just rust-coverage`. More error-path tests bring the Rust port to 96%.
+- Property tests for the Python (Hypothesis) and Rust (proptest) ports.
+- Screenshot regression tests for the home, icon and Studio pages in light and dark, in left-to-right and right-to-left locales.
+- `maxItems` for list flags in `spec/cli.json`.
+
+### Changed
+
+- CLI: `--sizes` accepts at most 16 sizes in all three CLIs.
+- CLI: enum parameters in spec files may list at most 64 values.
+- pnpm: transitive dependencies may only come from the registry (`blockExoticSubdeps`), and `trustPolicy: no-downgrade` refuses versions with weaker publishing evidence than earlier ones.
+
+### Fixed
+
+- CLI: new files are created exclusively, and `--force` replaces a file by renaming a temporary file over it, so a link created between the check and the write is never followed.
+- Leet decoding no longer backtracks quadratically on unclosed glyph groups (TypeScript and Python).
+- Studio: renderer SVG goes into the page through an element allowlist that refuses event handlers, `href`, `style`, `url(` and `javascript:`.
+- Leet page: the paste field is limited to the decoder's 4 MB input cap.
+- Public docs and code comments no longer cite the private product requirements document.
+
 ## [1.0.0] - 2026-11-24
 
 The first stable release of Deq. It is [1.0.0-rc.1](https://github.com/kanilabs/deq/releases/tag/v1.0.0-rc.1), whose notes list everything Deq includes, with the changes below.

@@ -26,6 +26,7 @@ description: Gitflow, commit, versioning, changelog and release procedure for De
 
 - One SemVer version shared by all npm, PyPI and crates.io packages, fonts and assets. Pre-releases: `-alpha.N`, `-beta.N`, `-rc.N`.
 - Update `CHANGELOG.md` (Keep a Changelog) under `[Unreleased]` in every PR.
+- Before a minor or major release, rerun the audits in `docs/audits/` and add a dated security review in `docs/security/` (ADR 0025).
 
 ## Permissions
 
