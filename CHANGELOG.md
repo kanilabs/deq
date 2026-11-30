@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-29
+
 ### Added
 
 - Audit reports: the security review in `docs/security/`, and dependency, accessibility, performance, test, documentation and known-limits reports in `docs/audits/` (ADR 0025).
@@ -220,6 +222,7 @@ The first release candidate of Deq.
 - `pnpm audit` and dependency review allow GHSA-fc5q-39xc-vjpf (picomatch ReDoS, no patched release, build tools only); remove when a fix ships (ADR 0004).
 - The CLIs accept integers of up to 10 digits (seeds up to 4294967295), and a list flag without choices may repeat items.
 
-[Unreleased]: https://github.com/kanilabs/deq/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/kanilabs/deq/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/kanilabs/deq/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kanilabs/deq/compare/v1.0.0-rc.1...v1.0.0
 [1.0.0-rc.1]: https://github.com/kanilabs/deq/releases/tag/v1.0.0-rc.1
