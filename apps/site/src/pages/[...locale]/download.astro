@@ -1,0 +1,154 @@
+---
+/**
+ * Downloads: the release packs of this build's version (`scripts/packs.ts`), grouped as fonts,
+ * icons by file format and icons by design tool, plus how to check a download. Generic file-type
+ * labels only: no vendor logos (ADR 0026).
+ */
+import { Code } from "@astrojs/starlight/components";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+import {
+  FORMAT_LABELS,
+  PACKS,
+  REPO,
+  SINGLE_FORMATS,
+  TOOL_NAMES,
+  packFile,
+  packUrl,
+  releaseUrl,
+  tagOf,
+  type IconFormat,
+  type Pack,
+} from "../../../../../scripts/packs.ts";
+import { localePaths, localizedPath, type MessageKey } from "../../i18n/index.ts";
+import { pageContext } from "../../lib/page.ts";
+import { VERSION } from "../../lib/version.ts";
+
+export const getStaticPaths = localePaths;
+
+const { locale, t } = pageContext(Astro.params.locale);
+const groups = [
+  { id: "fonts", title: "download.fonts", body: "download.fonts.body" },
+  { id: "icons", title: "download.icons", body: "download.icons.body" },
+  { id: "tools", title: "download.tools", body: "download.tools.body" },
+] as const;
+const packsOf = (group: Pack["group"]) => PACKS.filter((p) => p.group === group);
+const chips = (pack: Pack) =>
+  pack.group === "fonts" ? [] : pack.contents.map((c) => FORMAT_LABELS[c as IconFormat]);
+/** The "On this page" list: StarlightPage cannot read headings from a page's own markup. */
+const headings = [
+  ...groups.map((g) => ({ depth: 2, slug: g.id, text: t(g.title) })),
+  { depth: 2, slug: "single", text: t("download.single") },
+  { depth: 2, slug: "verify", text: t("download.verify") },
+];
+const verify = `sha256sum --ignore-missing -c SHA256SUMS
+gh attestation verify ${packFile(PACKS[0] as Pack, VERSION)} --repo kanilabs/deq`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: t("download.title"),
+    description: t("download.description", { version: VERSION }),
+  }}
+  headings={headings}
+>
+  <p>{t("download.intro", { version: VERSION })}</p>
+  <p>
+    <a href={releaseUrl(VERSION)} dir="ltr">{tagOf(VERSION)}</a>
+    <span aria-hidden="true">{" · "}</span>
+    <a href={`${REPO}/releases`}>{t("download.releases")}</a>
+  </p>
+
+  {
+    groups.map((g) => (
+      <section>
+        <h2 id={g.id}>{t(g.title)}</h2>
+        <p>{t(g.body)}</p>
+        <ul class="packs not-content">
+          {packsOf(g.id).map((pack) => (
+            <li class="pack">
+              <div class="pack-text">
+                <strong>
+                  {TOOL_NAMES[pack.id] === undefined ? (
+                    t(`download.pack.${pack.id}` as MessageKey)
+                  ) : (
+                    <span lang="en">{TOOL_NAMES[pack.id]}</span>
+                  )}
+                </strong>
+                {TOOL_NAMES[pack.id] !== undefined && <span>{t(`download.pack.${pack.id}` as MessageKey)}</span>}
+                {chips(pack).length > 0 && (
+                  <span class="chips" lang="en">
+                    {chips(pack).map((c) => (
+                      <span class="chip">{c}</span>
+                    ))}
+                  </span>
+                )}
+              </div>
+              <a
+                class="pack-link"
+                href={packUrl(pack, VERSION)}
+                aria-label={t("download.zip.label", { file: packFile(pack, VERSION) })}
+              >
+                <span dir="ltr">{packFile(pack, VERSION)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <h2 id="single">{t("download.single")}</h2>
+  <p>
+    {t("download.single.body", { formats: SINGLE_FORMATS.map((f) => FORMAT_LABELS[f]).join(", ") })}
+    <a href={localizedPath(locale, "icons/")}>{t("download.single.link")}</a>
+  </p>
+
+  <h2 id="verify">{t("download.verify")}</h2>
+  <p>{t("download.verify.body")}</p>
+  <Code code={verify} lang="sh" />
+</StarlightPage>
+
+<style>
+  .packs {
+    display: grid;
+    gap: var(--deq-space-2);
+    padding: 0;
+    margin: var(--deq-space-4) 0 var(--deq-space-6);
+    list-style: none;
+  }
+  .pack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--deq-space-2) var(--deq-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--deq-space-3) var(--deq-space-4);
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--deq-radius);
+    background: var(--sl-color-bg-nav);
+  }
+  .pack-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--deq-space-1);
+    min-inline-size: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--deq-space-1);
+  }
+  .chip {
+    padding: 0 var(--deq-space-2);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    font-size: var(--sl-text-xs);
+  }
+  .pack-link {
+    color: var(--sl-color-text-accent);
+    overflow-wrap: anywhere;
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-sm);
+  }
+</style>

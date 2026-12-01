@@ -79,6 +79,7 @@ export default defineConfig({
         { ...label("nav.generate"), link: "/generate/" },
         { ...label("nav.flag"), link: "/flag/" },
         { ...label("nav.fonts"), link: "/fonts/" },
+        { ...label("nav.download"), link: "/download/" },
         { ...label("nav.brand"), link: "/brand/" },
         { ...label("nav.sources"), link: "/sources/" },
         { ...label("nav.showcase"), link: "/showcase/" },
