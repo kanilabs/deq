@@ -27,6 +27,8 @@ Most of the npm tree is build and test tooling (Astro, Starlight, Playwright, Vi
 
 - `pnpm audit`, `pip-audit`, `cargo deny check advisories`, OSV-Scanner and Trivy: 0 findings.
 - **Accepted:** GHSA-fc5q-39xc-vjpf, a ReDoS in picomatch ≤ 4.0.7. There is no patched release (checked 2026-11-28). It is reached only by build tools and never shipped.
+- **Accepted until 2026-12-05:** GHSA-ghv9-86vm-4v8m, command injection in cross-spawn 7.0.x when spawning batch files on Windows, published after the audit. It is reached only by ESLint, and CI runs on Linux. The fix, 7.1.0 (2026-11-28), is younger than the 7-day release age; an override replaces the exception once it is old enough.
+- **Fixed by override:** GHSA-qxr8-q827-836c in glob 13.0.5 to 14.0.5 (through lighthouse), overridden to 14.0.6.
 
 ## Licences
 
