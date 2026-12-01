@@ -116,6 +116,12 @@ fonts:
     uv run deq-fonts wordmark --check
     uv run deq-fonts build
 
+# Release download packs (scripts/packs.ts) into dist/release: fonts by kind, icons by format and
+# by design tool, each a versioned ZIP with one root folder. The release workflow runs the same.
+packs out="dist/release": fonts
+    pnpm exec turbo run build --filter=@0xdolan/deq-core --filter=@0xdolan/deq-exporters
+    SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" node scripts/build-packs.ts {{out}}
+
 # Check the fonts with fontbakery (including ots) and install them into a private fontconfig.
 # fontbakery 1.1.0's monospace check crashes on CFF fonts (no glyf table), so the Leet OTF skips it.
 fonts-check: fonts
