@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Security
 
 - Dev dependencies: glob is overridden to 14.0.6 (GHSA-qxr8-q827-836c, through lighthouse). GHSA-ghv9-86vm-4v8m in cross-spawn (ESLint only, Windows only) is accepted until its fix passes the 7-day release age on 2026-12-05.
+- Dev dependencies: minimatch is overridden to 11.0.9 (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, through ESLint), ws to 8.23.0 (GHSA-37g9-w4hg-h9qr, through happy-dom) and terser to 5.51.4 (GHSA-6jpm-p5cq-9q44, through vite). None reach the published packages.
 
 ## [1.0.1] - 2026-11-29
 

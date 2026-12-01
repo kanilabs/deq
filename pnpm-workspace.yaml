@@ -21,9 +21,16 @@ blockExoticSubdeps: true
 trustPolicy: no-downgrade
 
 overrides:
-  # GHSA-g3hv-75wg-m249 (ReDoS-style DoS): ESLint 10.14 pins minimatch ^10, fix is only in 11.x.
-  # Remove when ESLint depends on a patched minimatch.
-  "minimatch@>=7.0.0 <11.0.1": "11.0.3"
+  # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and the pattern-cache advisory
+  # (DoS): ESLint 10.14 pins minimatch ^10, fixes are only in 11.0.8+. Remove when ESLint depends
+  # on a patched minimatch.
+  "minimatch@>=7.0.0 <11.0.8": "11.0.9"
+  # GHSA-37g9-w4hg-h9qr (high, DoS via pong responses), reached through happy-dom (tests only).
+  # Remove when happy-dom depends on ws 8.23.0+.
+  "ws@>=8.0.0 <8.23.0": "8.23.0"
+  # GHSA-6jpm-p5cq-9q44 (source code disclosure), reached through vitest > vite (tests only).
+  # Remove when vite depends on terser 5.51.3+.
+  "terser@>=5.0.0 <5.51.3": "5.51.4"
   # glob 11 (from workbox-build) finds no files with minimatch 11 (above); glob 14 is built for it.
   # Remove when workbox-build depends on glob 14+.
   "workbox-build>glob": "14.0.6"
