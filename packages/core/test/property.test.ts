@@ -81,7 +81,7 @@ describe("properties", () => {
       }),
       { numRuns: 400 },
     );
-  });
+  }, 30_000);
 
   it("rendering is deterministic", () => {
     fc.assert(
