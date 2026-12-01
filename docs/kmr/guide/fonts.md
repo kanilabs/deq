@@ -25,7 +25,7 @@ Yan Deq Icons a sabît yan a guhêrbar saz bike, ne herduyan, da ku bername malb
 
 ## Daxistin
 
-Font wek `deq-fonts-<version>.zip` li [rûpela weşanan](https://github.com/kanilabs/deq/releases) tên weşandin. Heta weşana yekem, wan ji depoyê bi `just fonts` ava bike; ew di `fonts/dist/` de tên nivîsandin.
+Her weşan font wek `deq-fonts-<version>.zip` dihewîne, û ji bo her cureyê ZIP-ek (statîk, guherbar, rengîn, web, Leet û TTX). [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/) girêdanên guhertoya niha dide; guhertoyên kevn li [rûpela weşanan](https://github.com/kanilabs/deq/releases) in. Ji bo avakirina wan ji depoyê, `just fonts` bixebitîne; ew di `fonts/dist/` de tên nivîsandin.
 
 ## Sazkirin
 

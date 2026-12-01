@@ -27,11 +27,12 @@ fonts/codepoints.json, fonts/leet-codepoints.json ──────────
 
 | File in `fonts/dist/`                     | What it is                                                         |
 | ----------------------------------------- | ------------------------------------------------------------------ |
-| `DeqIcons-Regular.{otf,ttf,woff2}`        | The static icon font, with a ligature for every shape name         |
-| `DeqIcons[DOTS,wght].{ttf,woff2}`         | The variable icon font: stroke weight and dot size axes            |
-| `DeqIconsColor-Regular.{ttf,woff2}`       | The COLRv1 colour font with Light, Dark and Monochrome palettes    |
-| `DeqLeet-Regular.{otf,ttf,woff2}`         | The monospaced Deq Leet font with `locl`, `ss01`–`ss03` and `salt` |
-| `deq-icons.css`, `deq-leet.css`           | `@font-face` rules and classes for the web                         |
+| `DeqIcons-Regular.{otf,ttf,woff2,woff}`   | The static icon font, with a ligature for every shape name         |
+| `DeqIcons[DOTS,wght].{ttf,woff2,woff}`    | The variable icon font: stroke weight and dot size axes            |
+| `DeqIconsColor-Regular.{ttf,woff2,woff}`  | The colour font: COLRv1 with COLRv0 and OT-SVG fallbacks           |
+| `DeqLeet-Regular.{otf,ttf,woff2,woff}`    | The monospaced Deq Leet font with `locl`, `ss01`–`ss03` and `salt` |
+| `ttx/<font>-<ext>.ttx`                    | TTX (XML) dumps of every OTF and TTF, to read and diff the tables  |
+| `deq-icons.css`, `deq-leet.css`           | `@font-face` rules (WOFF2, then WOFF) and classes for the web      |
 | `codepoints.json`, `leet-codepoints.json` | Copies of the code point tables                                    |
 
 ## Rules
@@ -48,4 +49,4 @@ just fonts-check   # fontbakery with ots on each file, then a fontconfig install
 uv run pytest scripts/deq-fonts/tests
 ```
 
-The `fonts` CI job runs the same steps. Releases attach the built fonts as `deq-fonts-<version>.zip`; see [releasing](releasing.md). The website copies the web fonts into `/fonts/` at build time.
+The `fonts` CI job runs the same steps. Releases attach the built fonts as `deq-fonts-<version>.zip` and one ZIP per kind (`deq-fonts-{static,variable,color,web,leet,ttx}-<version>.zip`, built by `just packs`); see [releasing](releasing.md). The website copies the web fonts into `/fonts/` at build time.

@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Download packs on every GitHub Release (ADR 0026): all fonts and one ZIP per font kind (static, variable, colour, web, Leet, TTX), the icons in each format (SVG with a sprite, Inkscape SVG, PDF, AI, EPS, PSD, PNG at four sizes, Figma SVG) and packs for Illustrator, Inkscape, Photoshop, CorelDRAW, Affinity, GIMP, Krita and Figma. Each pack has one file per icon and an all-icons file with one named layer per icon. Built by `just packs`.
+- Fonts: WOFF 1.0 files next to WOFF2 (with CSS fallbacks), TTX dumps of every font, and COLRv0 layers in the colour font.
+- Exporters: `layerNames` on a `SceneItem` names each cell's layer instead of `c1` to `cN`.
+- Website: a Downloads page for the version it was built from, Inkscape SVG, PDF, AI and EPS downloads on every icon page, and a footer with the version linked to its release.
+- GitHub Releases get a header (links, install commands, download table) and a footer (verification commands, licence) around the changelog section.
+
+### Changed
+
+- Release ZIPs are named `deq-<pack>-<version>.zip` and hold one folder of the same name with a README, a VERSION file and the licence. `deq-icons-svg` and `deq-icons-png` keep their names; the fonts ZIP adds TTX and WOFF files.
+
 ### Security
 
 - Dev dependencies: glob is overridden to 14.0.6 (GHSA-qxr8-q827-836c, through lighthouse). GHSA-ghv9-86vm-4v8m in cross-spawn (ESLint only, Windows only) is accepted until its fix passes the 7-day release age on 2026-12-05.
