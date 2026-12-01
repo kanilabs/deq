@@ -210,8 +210,8 @@ function checkParameter(path: string, x: unknown): void {
       if (typeof p["default"] !== "boolean") fail(`${path}.default`, "must be true or false");
       return;
     case "enum":
-      if (!isStrList(p["values"]) || p["values"].length === 0) {
-        fail(`${path}.values`, "must be a non-empty list of strings");
+      if (!isStrList(p["values"]) || p["values"].length === 0 || p["values"].length > MAX_RANGE) {
+        fail(`${path}.values`, "must be a non-empty list of at most 64 strings");
       }
       if (!p["values"].includes(p["default"] as string)) {
         fail(`${path}.default`, "must be one of the values");

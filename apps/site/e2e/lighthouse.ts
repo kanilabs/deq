@@ -1,5 +1,5 @@
 /**
- * Lighthouse gate (PRD §10, ADR 0012): every category must score at least 95 on a sample
+ * Lighthouse gate (ADR 0012): every category must score at least 95 on a sample
  * of pages in all three locales. Runs against a preview server started by the caller:
  *
  *   pnpm exec astro preview --port 4321 & node e2e/lighthouse.ts

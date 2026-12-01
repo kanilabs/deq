@@ -151,6 +151,8 @@ static KEBAB: LazyLock<Regex> = LazyLock::new(|| compile(r"^[a-z0-9]+(?:-[a-z0-9
 pub const MAX_SPEC_BYTES: usize = 256 * 1024;
 /// Integer parameters with a wider range are checked at min, default and max only.
 const MAX_RANGE: f64 = 64.0;
+/// Most values an enum parameter declares.
+const MAX_VALUES: usize = 64;
 const MAX_NESTING: usize = 8;
 
 type Check = std::result::Result<(), String>;
@@ -318,10 +320,14 @@ fn check_parameter(path: &str, p: &Value) -> Check {
         Some("boolean") => Ok(()),
         Some("enum") => {
             let values = get(p, "values");
-            if !is_str_list(values) || values.as_array().is_some_and(Vec::is_empty) {
+            if !is_str_list(values)
+                || values
+                    .as_array()
+                    .is_some_and(|v| v.is_empty() || v.len() > MAX_VALUES)
+            {
                 return fail(
                     &format!("{path}.values"),
-                    "must be a non-empty list of strings",
+                    "must be a non-empty list of at most 64 strings",
                 );
             }
             let d = get(p, "default");

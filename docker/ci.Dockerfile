@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Clean, pinned toolchain image that runs `just ci` (PRD §13).
+# Clean, pinned toolchain image that runs `just ci`.
 FROM ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff AS uv
 
 FROM node:24-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9

@@ -6,7 +6,7 @@
 
 ## Context
 
-Phase 7 builds the site at `https://kanilabs.github.io/deq/` (PRD §8.11, §9, §10): themes, three languages (one right-to-left), the icon gallery with a page per shape, the flag, fonts, brand and about pages, SEO, a strict CSP, offline support and deployment. GitHub Pages serves static files only and cannot set response headers. The definition of done asks for Lighthouse ≥ 95, at most 50 KB of gzipped JavaScript on pages other than Studio, no serious axe issues, correct RTL and offline use.
+Phase 7 builds the site at `https://kanilabs.github.io/deq/`: themes, three languages (one right-to-left), the icon gallery with a page per shape, the flag, fonts, brand and about pages, SEO, a strict CSP, offline support and deployment. GitHub Pages serves static files only and cannot set response headers. The definition of done asks for Lighthouse ≥ 95, at most 50 KB of gzipped JavaScript on pages other than Studio, no serious axe issues, correct RTL and offline use.
 
 ## Decision
 

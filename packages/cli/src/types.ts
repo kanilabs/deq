@@ -10,6 +10,8 @@ export interface Flag {
   readonly type: FlagType;
   readonly value?: string;
   readonly choices?: readonly string[];
+  /** Most items a `list` or `intlist` flag takes. */
+  readonly maxItems?: number;
   readonly default?: string;
   readonly complete?: string;
   readonly option?: string;

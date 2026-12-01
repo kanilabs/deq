@@ -146,7 +146,7 @@ def test_validate_ok_and_variants() -> None:
         (
             {"parameters": {"p": {"description": "", "type": "enum", "values": []}}},
             None,
-            "parameters.p.values: must be a non-empty list of strings",
+            "parameters.p.values: must be a non-empty list of at most 64 strings",
         ),
         (
             {

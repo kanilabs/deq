@@ -1,6 +1,6 @@
 /**
  * Keyboard shortcuts: the default map, matching key events, and user overrides kept in
- * local storage (PRD §8.5: documented and remappable).
+ * local storage (documented and remappable).
  *
  * A combo is `Mod+Shift+Alt+Key`, where `Mod` is ⌘ on Apple platforms and Ctrl
  * elsewhere, and `Key` is a `KeyboardEvent.key` value (letters upper-case).

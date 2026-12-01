@@ -1,7 +1,7 @@
 # uv workspace root (not a package). See python/ for members.
 [project]
 name = "deq-workspace"
-version = "1.0.0"
+version = "1.0.1"
 requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
 
@@ -25,13 +25,13 @@ dev = [
     "deq-assets",
     "deq-spec",
     "deq-fonts",
-    "pytest>=8",
-    "pytest-cov>=6",
-    "hypothesis>=6",
-    "mypy>=1.15",
-    "ruff>=0.11",
-    "pip-audit>=2.9",
-    "zizmor>=1.16",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.14",
+    "mypy==2.4.1",
+    "ruff==0.17.3",
+    "pip-audit==2.10.1",
+    "zizmor==1.31.1",
     "uharfbuzz==0.57.0",
 ]
 # Font QA (fontbakery, ots-sanitize): `uv run --group fonts fontbakery ...`.

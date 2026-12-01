@@ -4,10 +4,12 @@ Help, messages and exit codes match the Node and Rust CLIs. Formats outside the 
 exit with code 4 and point to the Node CLI.
 """
 
+import contextlib
 import errno
 import json
 import os
 import re
+import secrets
 import stat
 import sys
 from collections.abc import Callable, Mapping, Sequence
@@ -133,6 +135,9 @@ def _convert(flag: Mapping[str, Any], raw: str, command: str) -> Any:
         return raw
     if kind in ("list", "intlist"):
         items = raw.split(",")
+        max_items = flag.get("maxItems")
+        if isinstance(max_items, int) and len(items) > max_items:
+            raise fail(f"lists more than {max_items} items")
         # A list without choices (colours, shape ids) is free text and may repeat items.
         if kind == "list" and "choices" not in flag:
             return items
@@ -313,7 +318,18 @@ def _targets(
     return [_Target(join_path(out, n), _resolve(io, join_path(out, n)), d) for n, d in files]
 
 
+def _write_new(path: str, data: bytes) -> None:
+    """Create `path` exclusively (never through an existing file or link) and write `data`."""
+    with open(path, "xb") as fh:  # O_CREAT | O_EXCL, umask applies (like Node's "wx")
+        fh.write(data)
+
+
 def _write_all(targets: Sequence[_Target], force: bool) -> None:
+    """Write every target, refusing to overwrite (or to follow links) before writing any.
+
+    New files are created exclusively and `--force` replaces through a temporary file, so a
+    link created after the check is never followed.
+    """
     for t in targets:
         st = _lstat(t.path)
         if st is None:
@@ -327,8 +343,17 @@ def _write_all(targets: Sequence[_Target], force: bool) -> None:
     for t in targets:
         try:
             os.makedirs(os.path.dirname(t.path), exist_ok=True)
-            with open(t.path, "wb") as fh:
-                fh.write(_bytes(t.data))
+            if force:
+                tmp = f"{t.path}.{secrets.token_hex(6)}.tmp"
+                try:
+                    _write_new(tmp, _bytes(t.data))
+                    os.replace(tmp, t.path)
+                except OSError:
+                    with contextlib.suppress(OSError):
+                        os.remove(tmp)
+                    raise
+            else:
+                _write_new(t.path, _bytes(t.data))
         except OSError as error:
             code = errno.errorcode.get(error.errno or 0, "error")
             msg = f"cannot write {t.display}: {code}"

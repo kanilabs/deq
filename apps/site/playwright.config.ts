@@ -9,7 +9,7 @@ export default defineConfig({
   use: { baseURL: "http://localhost:4321/deq/", trace: "retain-on-failure" },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    // Studio is also checked on a phone (PRD §8.5 definition of done).
+    // Studio is also checked on a phone (Studio definition of done).
     { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /(?:studio|leet)\.spec\.ts$/u },
   ],
   webServer: {

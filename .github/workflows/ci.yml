@@ -112,6 +112,19 @@ jobs:
       - run: uv run deq-spec lint
       - run: cargo test --workspace --locked
 
+  rust-coverage:
+    name: Rust coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: cargo install cargo-llvm-cov --version 0.9.1 --locked
+      - run: cargo llvm-cov --workspace --locked --fail-under-lines 90 --summary-only
+
   exporter-tools:
     name: Exporters in Inkscape and Ghostscript
     # Inkscape imports PDF layers (OCGs) from 1.4 on; Ubuntu 26.04 ships 1.4.3.

@@ -98,6 +98,11 @@ fn convert(flag: &Value, raw: &str, command: &str) -> Result<Value, CliError> {
         }
         "list" | "intlist" => {
             let items: Vec<&str> = raw.split(',').collect();
+            if let Some(max) = flag.get("maxItems").and_then(Value::as_u64)
+                && items.len() as u64 > max
+            {
+                return Err(fail(&format!("lists more than {max} items")));
+            }
             // A list without choices (colours, shape ids) is free text and may repeat items.
             if kind == "list" && flag.get("choices").is_none() {
                 return Ok(Value::Array(items.into_iter().map(Value::from).collect()));

@@ -2,11 +2,11 @@
 
 - Status: accepted
 - Date: 2026-11-17
-- Amends: the Studio stack in PRD §8.5 (React + Zustand + Immer)
+- Amends: the originally planned Studio stack (React + Zustand + Immer)
 
 ## Context
 
-Phase 8 adds Studio to the website: a canvas editor that places shapes, edits every render option, and exports through every exporter. The site is Astro + Starlight (ADR 0012) with a strict, hash-based `<meta>` CSP. The PRD named React, Zustand and Immer for Studio's state. The work is large, so it ships as four pull requests.
+Phase 8 adds Studio to the website: a canvas editor that places shapes, edits every render option, and exports through every exporter. The site is Astro + Starlight (ADR 0012) with a strict, hash-based `<meta>` CSP. The original plan named React, Zustand and Immer for Studio's state. The work is large, so it ships as four pull requests.
 
 ## Decision
 
@@ -47,6 +47,6 @@ Phase 8 adds Studio to the website: a canvas editor that places shapes, edits ev
 
 ## Consequences
 
-- Studio's state code is not React-shaped. Contributors familiar with the PRD should read this ADR first.
+- Studio's state code is not React-shaped. Contributors who expect React, Zustand or Immer should read this ADR first.
 - The Studio bundle (about 140 KB raw) is precached by the service worker, so Studio works offline.
 - The end-to-end suite has a `mobile` project (Pixel 7) that runs only `studio.spec.ts`.

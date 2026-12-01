@@ -695,7 +695,7 @@ wheels = [
 
 [[package]]
 name = "deq-assets"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "scripts/deq-assets" }
 dependencies = [
     { name = "pillow" },
@@ -706,7 +706,7 @@ requires-dist = [{ name = "pillow", specifier = "==13.0.0" }]
 
 [[package]]
 name = "deq-fonts"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "scripts/deq-fonts" }
 dependencies = [
     { name = "fonttools", extra = ["woff"] },
@@ -723,7 +723,7 @@ requires-dist = [
 
 [[package]]
 name = "deq-shapes"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "python/deq-shapes" }
 dependencies = [
     { name = "pillow" },
@@ -738,7 +738,7 @@ requires-dist = [
 
 [[package]]
 name = "deq-spec"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "scripts/deq-spec" }
 dependencies = [
     { name = "jsonschema" },
@@ -749,7 +749,7 @@ requires-dist = [{ name = "jsonschema", specifier = "==4.26.0" }]
 
 [[package]]
 name = "deq-workspace"
-version = "1.0.0"
+version = "1.0.1"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -779,14 +779,14 @@ dev = [
     { name = "deq-fonts", editable = "scripts/deq-fonts" },
     { name = "deq-shapes", editable = "python/deq-shapes" },
     { name = "deq-spec", editable = "scripts/deq-spec" },
-    { name = "hypothesis", specifier = ">=6" },
-    { name = "mypy", specifier = ">=1.15" },
-    { name = "pip-audit", specifier = ">=2.9" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-cov", specifier = ">=6" },
-    { name = "ruff", specifier = ">=0.11" },
+    { name = "hypothesis", specifier = "==6.170.14" },
+    { name = "mypy", specifier = "==2.4.1" },
+    { name = "pip-audit", specifier = "==2.10.1" },
+    { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-cov", specifier = "==7.1.0" },
+    { name = "ruff", specifier = "==0.17.3" },
     { name = "uharfbuzz", specifier = "==0.57.0" },
-    { name = "zizmor", specifier = ">=1.16" },
+    { name = "zizmor", specifier = "==1.31.1" },
 ]
 fonts = [{ name = "fontbakery", specifier = "==1.1.0" }]
 
