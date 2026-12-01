@@ -25,8 +25,9 @@ export function pwa(): AstroIntegration {
         const { count, size, warnings } = await generateSW({
           globDirectory: out,
           globPatterns: ["**/*.{html,css,js,svg,png,woff2,webmanifest,txt}"],
-          // Open Graph images are only for link previews; search indexes load on demand.
-          globIgnores: ["brand/**", "og/**", "pagefind/**", "sw.js"],
+          // Open Graph images are only for link previews, per-icon downloads only on request; search
+          // indexes load on demand.
+          globIgnores: ["brand/**", "download/**", "og/**", "pagefind/**", "sw.js"],
           swDest: `${out}/sw.js`,
           modifyURLPrefix: { "": base },
           maximumFileSizeToCacheInBytes: MAX_FILE,

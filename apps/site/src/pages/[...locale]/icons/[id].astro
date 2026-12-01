@@ -6,6 +6,7 @@ import { Code } from "@astrojs/starlight/components";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 
 import { LOCALE_INFO, LOCALES, localeParam, localizedPath, type Locale } from "../../../i18n/index.ts";
+import { EXTENSIONS, FORMAT_LABELS, SINGLE_FORMATS } from "../../../../../../scripts/packs.ts";
 import { constructionOf, gridSvg } from "../../../lib/construction.ts";
 import { categoryKey, codepoint, SHAPES, shapeName } from "../../../lib/data.ts";
 import { pageContext } from "../../../lib/page.ts";
@@ -44,6 +45,10 @@ import { ${component} } from "@0xdolan/deq-react";
 # Command line
 deq render ${shape.id} --size 256 --format png`;
 const langOf = (l: Locale) => LOCALE_INFO[l].lang;
+const formats = SINGLE_FORMATS.filter((f) => f !== "svg").map((f) => {
+  const file = `${shape.id}.${EXTENSIONS[f]}`;
+  return { label: FORMAT_LABELS[f], href: `${BASE}download/${f}/${file}`, file: f === "svg-inkscape" ? `${shape.id}-inkscape.svg` : file };
+});
 const names = (["en", "ckb", "kmr"] as const).map((l) => {
   const text = l === "en" ? shape.names.en : shape.names[l].text;
   return { l, text, review: l !== "en" && text !== null && shape.names[l].status !== "verified" };
@@ -77,6 +82,17 @@ const metrics = [
         {sizes.map((s) => <span set:html={s.svg} title={`${String(s.size)} px`} />)}
       </div>
       <a class="download" href={`${BASE}svg/${shape.id}.svg`} download={`${shape.id}.svg`}>{t("icon.download")}</a>
+      <p class="formats">
+        <span>{t("icon.formats")}</span>
+        {
+          formats.map((f) => (
+            <a href={f.href} download={f.file} lang="en">
+              {f.label}
+            </a>
+          ))
+        }
+      </p>
+      <a class="all-downloads" href={localizedPath(locale, "download/")}>{t("icon.allDownloads")}</a>
     </figure>
 
     <dl class="facts">
@@ -247,6 +263,24 @@ const metrics = [
     color: var(--sl-color-text-invert);
     text-decoration: none;
     font-weight: 600;
+  }
+  .formats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--deq-space-2) var(--deq-space-3);
+    margin: 0;
+    font-size: var(--sl-text-sm);
+  }
+  .formats span {
+    color: var(--sl-color-gray-2);
+  }
+  .formats a,
+  .all-downloads {
+    color: var(--sl-color-text-accent);
+  }
+  .all-downloads {
+    font-size: var(--sl-text-sm);
   }
   .facts {
     display: grid;

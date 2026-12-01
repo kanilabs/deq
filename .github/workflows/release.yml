@@ -97,17 +97,15 @@ jobs:
       - run: uv run --frozen deq-fonts build
       - run: uv run --frozen deq-assets variants
       - run: pnpm exec turbo run build --filter=@0xdolan/deq-site
-      - name: Pack the fonts, icons, completions and brand kit
+      - name: Pack the fonts, icons, tool packs, completions and brand kit
+        # scripts/packs.ts lists the packs; SOURCE_DATE_EPOCH (the tagged commit's time) dates
+        # every ZIP entry, so a rebuild of the tag gives the same bytes.
         run: |
           out=dist/release
-          mkdir -p "$out" dist/icons dist/completions
-          zip -qrjX "$out/deq-fonts-$VERSION.zip" fonts/dist fonts/LICENSE.md
-          deq() { node packages/cli/dist/bin.js "$@"; }
-          deq export --all --format svg --out dist/icons
-          deq export --all --format png --sizes 24,48,96,256 --out dist/icons
-          (cd dist/icons/svg/24 && zip -qrX "../../../../$out/deq-icons-svg-$VERSION.zip" .)
-          (cd dist/icons/png && zip -qrX "../../../$out/deq-icons-png-$VERSION.zip" .)
+          mkdir -p "$out" dist/completions
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" node scripts/build-packs.ts "$out"
           cp apps/site/dist/brand/deq-brand-kit.zip "$out/deq-brand-kit-$VERSION.zip"
+          deq() { node packages/cli/dist/bin.js "$@"; }
           deq completion bash >dist/completions/deq.bash
           deq completion zsh >dist/completions/_deq
           deq completion fish >dist/completions/deq.fish
@@ -386,7 +384,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/release-notes.ts "$VERSION" >notes.md
+          node scripts/release-notes.ts --release "$VERSION" >notes.md
           flags=()
           [[ "$PRERELEASE" == true ]] && flags+=(--prerelease)
           gh release create "$TAG" release/* --verify-tag --title "Deq $VERSION" --notes-file notes.md "${flags[@]}"

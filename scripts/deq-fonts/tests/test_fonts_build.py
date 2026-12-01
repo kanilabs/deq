@@ -19,6 +19,7 @@ from deq_fonts.build import (
     ligatures,
     static_fonts,
     variable_font,
+    woff,
     woff2,
     write,
 )
@@ -120,6 +121,10 @@ def test_color_font() -> None:
     tt = color_font(SHAPES, CODEPOINTS, "1.002")
     assert tt["name"].getDebugName(1) == COLOR_FAMILY
     assert tt["COLR"].version == 1
+    colr = TTFont(BytesIO(save(tt)))["COLR"].table
+    assert colr.BaseGlyphList.BaseGlyphCount == colr.BaseGlyphRecordCount > 0
+    v0 = {r.BaseGlyph: r.NumLayers for r in colr.BaseGlyphRecordArray.BaseGlyphRecord}
+    assert v0["rojHalfSun"] == 3
     assert len(tt["CPAL"].palettes) == len(PALETTES)
     assert tt["CPAL"].paletteTypes == [1, 2, 1]
     assert {"rojHalfSun.layer0", "rojHalfSun.layer2", "ringDot.layer0"} <= set(tt.getGlyphOrder())
@@ -130,14 +135,26 @@ def test_color_font() -> None:
     assert shape_glyphs(save(tt), "roj") == ["rojHalfSun"]
 
 
-def test_write_adds_woff2_for_truetype(tmp_path: Path) -> None:
+def test_write_adds_web_fonts_and_ttx(tmp_path: Path) -> None:
     fonts = static_fonts(SHAPES, CODEPOINTS, "1.000")
     paths = write(fonts, tmp_path / "out")
-    assert sorted(p.name for p in paths) == [
+    assert sorted(p.relative_to(tmp_path / "out").as_posix() for p in paths) == [
         "DeqIcons-Regular.otf",
         "DeqIcons-Regular.ttf",
+        "DeqIcons-Regular.woff",
         "DeqIcons-Regular.woff2",
+        "ttx/DeqIcons-Regular-otf.ttx",
+        "ttx/DeqIcons-Regular-ttf.ttx",
     ]
-    web = TTFont(tmp_path / "out" / "DeqIcons-Regular.woff2")
-    assert web.flavor == "woff2"
+    assert TTFont(tmp_path / "out" / "DeqIcons-Regular.woff2").flavor == "woff2"
+    assert TTFont(tmp_path / "out" / "DeqIcons-Regular.woff").flavor == "woff"
     assert woff2(fonts["DeqIcons-Regular.ttf"])[:4] == b"wOF2"
+    assert woff(fonts["DeqIcons-Regular.ttf"])[:4] == b"wOFF"
+    dump = (tmp_path / "out" / "ttx" / "DeqIcons-Regular-ttf.ttx").read_text(encoding="utf-8")
+    assert dump.startswith('<?xml version="1.0" encoding="UTF-8"?>')
+    assert "<glyf>" in dump
+    assert "rojHalfSun" in dump
+    # TTX round-trips to the same glyph order.
+    back = TTFont()
+    back.importXML(tmp_path / "out" / "ttx" / "DeqIcons-Regular-ttf.ttx")
+    assert back.getGlyphOrder() == fonts["DeqIcons-Regular.ttf"].getGlyphOrder()

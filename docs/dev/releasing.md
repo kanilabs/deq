@@ -40,12 +40,22 @@ GitHub turns `~` into `.` in release asset names, so the workflow names the `.de
 
 ## Packages and files
 
-| Channel        | What                                                                                                                                                                                                                                                                         |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm            | `@0xdolan/deq-{core,icons,exporters,generator,react,vue,svelte,elements,cli}`, with provenance                                                                                                                                                                               |
-| PyPI           | `deq-shapes`                                                                                                                                                                                                                                                                 |
-| crates.io      | `deq-shapes`, then `deq-cli`                                                                                                                                                                                                                                                 |
-| GitHub Release | `deq` binaries for Linux (static musl, x86_64 and aarch64), macOS (arm64 and x86_64) and Windows (x86_64); `deq-cli` and `fonts-deq` `.deb` packages; the fonts, the icon SVG and PNG packs and the brand kit as ZIPs; `SHA256SUMS` with a Sigstore bundle; a CycloneDX SBOM |
+| Channel        | What                                                                                                                                                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm            | `@0xdolan/deq-{core,icons,exporters,generator,react,vue,svelte,elements,cli}`, with provenance                                                                                                                                                                        |
+| PyPI           | `deq-shapes`                                                                                                                                                                                                                                                          |
+| crates.io      | `deq-shapes`, then `deq-cli`                                                                                                                                                                                                                                          |
+| GitHub Release | `deq` binaries for Linux (static musl, x86_64 and aarch64), macOS (arm64 and x86_64) and Windows (x86_64); `deq-cli` and `fonts-deq` `.deb` packages; the download packs and the brand kit as ZIPs (see below); `SHA256SUMS` with a Sigstore bundle; a CycloneDX SBOM |
+
+### Download packs
+
+`scripts/packs.ts` lists the packs and `scripts/build-packs.ts` writes them (`just packs` locally, the `assets` job in the release). Each is `deq-<id>-<version>.zip` with one folder of the same name holding `README.txt` (version, tag, date, contents, how to open and check it), `VERSION`, the licence and the files:
+
+- **Fonts**: `fonts` (everything) and one ZIP per kind: `fonts-static`, `fonts-variable`, `fonts-color`, `fonts-web`, `fonts-leet` and `fonts-ttx`.
+- **Icons by format**: `icons-svg` (with a sprite), `icons-svg-inkscape`, `icons-pdf`, `icons-ai`, `icons-eps`, `icons-psd`, `icons-png` (24, 48, 96 and 256 px) and `icons-figma`. Each has one file per icon and, except Figma, `deq-icons-all.<ext>` with every icon on a grid, one layer per icon named by its id.
+- **Icons by design tool**: `for-illustrator`, `for-inkscape`, `for-photoshop`, `for-coreldraw` (EPS, PDF and SVG: there is no open CDR writer), `for-affinity`, `for-gimp`, `for-krita` and `for-figma`. Tool names only, no vendor logos (ADR 0026).
+
+`SOURCE_DATE_EPOCH` (the tagged commit's time) dates every ZIP entry, so rebuilding a tag gives the same bytes. The website's `/download/` page and the release notes link the same list for the version they were built from. The release body comes from `node scripts/release-notes.ts --release <version>`: a header with links and install commands, the download table, the changelog section and a footer with the verification commands and the "Made with ♥ by 0xdolan" line.
 
 Pre-releases go to the `next` dist-tag on npm and are marked as pre-releases on GitHub; pip and cargo skip them unless asked.
 
@@ -88,7 +98,7 @@ npm trusted publishing needs npm 11.5.1 or later, which the workflow checks.
 cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
   --certificate-identity "https://github.com/kanilabs/deq/.github/workflows/release.yml@refs/tags/vX.Y.Z" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-sha256sum -c SHA256SUMS
+sha256sum -c SHA256SUMS   # or --ignore-missing to check only the files you downloaded
 # Build provenance of one file
 gh attestation verify deq-cli_X.Y.Z-1_amd64.deb --repo kanilabs/deq
 # npm provenance

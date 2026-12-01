@@ -25,7 +25,7 @@ sidebar:
 
 ## داگرتن
 
-فۆنتەکان وەک `deq-fonts-<version>.zip` لە [پەڕەی وەشانەکان](https://github.com/kanilabs/deq/releases) بڵاو دەکرێنەوە. تا یەکەم وەشان، لە ڕیپۆکەوە بە `just fonts` دروستیان بکە؛ لە `fonts/dist/` دەنووسرێن.
+هەر وەشانێک فۆنتەکانی وەک `deq-fonts-<version>.zip` تێدایە، و ZIPێک بۆ هەر جۆرێک (نەگۆڕ، گۆڕاو، ڕەنگاوڕەنگ، وێب، لیت و TTX). [پەڕەی داگرتنەکان](https://kanilabs.github.io/deq/ckb/download/) بەستەریان بۆ وەشانی ئێستا دەدات؛ وەشانە کۆنەکان لە [پەڕەی وەشانەکان](https://github.com/kanilabs/deq/releases)ن. بۆ دروستکردنیان لە ڕیپۆکەوە `just fonts` جێبەجێ بکە؛ لە `fonts/dist/` دەنووسرێن.
 
 ## دامەزراندن
 

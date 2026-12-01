@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { releaseNotes } from "../release-notes.ts";
+import { releaseBody, releaseNotes } from "../release-notes.ts";
 import { checkVersion, pep440, sites } from "../version.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -74,5 +74,23 @@ describe("release notes", () => {
   it("fails without a section or with an empty one", () => {
     expect(() => releaseNotes(changelog, "2.0.0")).toThrow(/no "## \[2.0.0\]" section/);
     expect(() => releaseNotes(changelog, "Unreleased")).toThrow(/section is empty/);
+  });
+
+  it("wraps the section in the release header and footer", () => {
+    const body = releaseBody(changelog, "1.0.0-rc.1");
+    expect(body).toMatch(/^\*\*Deq 1\.0\.0-rc\.1\*\*/);
+    expect(body).toContain("npm install @0xdolan/deq-icons@1.0.0-rc.1");
+    expect(body).toContain("pip install deq-shapes==1.0.0rc1");
+    expect(body).toContain("cargo install deq-cli --version 1.0.0-rc.1 --locked");
+    expect(body).toContain(
+      "[deq-for-illustrator-1.0.0-rc.1.zip](https://github.com/kanilabs/deq/releases/download/v1.0.0-rc.1/deq-for-illustrator-1.0.0-rc.1.zip)",
+    );
+    expect(body).toContain("## Changes\n\n### Added\n\n- Debian packages.\n\n---");
+    expect(body).toContain("release.yml@refs/tags/v1.0.0-rc.1");
+    expect(body).toContain(
+      "[v1.0.0-rc.1](https://github.com/kanilabs/deq/releases/tag/v1.0.0-rc.1)",
+    );
+    expect(releaseBody(changelog, "0.1.0")).toMatch(/· v0\.1\.0\n$/);
+    expect(() => releaseBody(changelog, "2.0.0")).toThrow(/no "## \[2.0.0\]" section/);
   });
 });

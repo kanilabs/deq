@@ -170,4 +170,37 @@ describe("scene items", () => {
     const unknown = { ...scene, cells: [{ x: 0, y: 0, glyph: [{ shape: "no-such-shape" }] }] };
     expect(await code(exportShapes("svg", [{ scene: unknown }]))).toBe("UNKNOWN_SHAPE");
   });
+
+  it("names scene layers after the caller's layer names", async () => {
+    const scene = {
+      width: 48,
+      height: 24,
+      cells: [
+        { x: 0, y: 0, glyph: [{ shape: "dot" }] },
+        { x: 24, y: 0, glyph: [{ shape: "kurdish-sun" }] },
+      ],
+    };
+    const layerNames = ["dot", "kurdish-sun"];
+    const r = resolveItem({ scene, layerNames, options: { colors: ["#c00", "#0a0"] } });
+    expect(r.prepared.layers).toEqual(layerNames);
+    expect(new Set(r.prepared.items.map((f) => f.layer))).toEqual(new Set(layerNames));
+    expect(r.prepared.options.layerColors).toEqual({ dot: "#c00", "kurdish-sun": "#0a0" });
+    expect(toLayeredSvg(r)).toContain('inkscape:label="kurdish-sun"');
+    initializeCanvas(() => {
+      throw new Error("no canvas");
+    });
+    const [psd] = await exportShapes("psd", [{ scene, layerNames }], { render: { size: 24 } });
+    const doc = readPsd(psd?.data as Uint8Array, {
+      skipLayerImageData: true,
+      skipCompositeImageData: true,
+      skipThumbnail: true,
+    });
+    expect(doc.children?.map((c) => c.name)).toEqual(expect.arrayContaining(layerNames));
+    for (const names of [["dot"], ["dot", "dot"], ["dot", "Bad Name"], "dot", ["dot", 1]]) {
+      expect(
+        await code(exportShapes("svg", [{ scene, layerNames: names as never }])),
+        JSON.stringify(names),
+      ).toBe("INVALID_OPTIONS");
+    }
+  });
 });

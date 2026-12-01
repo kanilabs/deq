@@ -589,6 +589,7 @@ against a strict schema and core's expansion limits.
 - `options?: SceneOptions`
 - `title?: string`: The default title. Default: empty (the SVG is decorative unless options set one).
 - `name?: string`: Base file name (kebab case). Default: `deq-scene`.
+- `layerNames?: readonly string[]`: One layer name per cell (kebab case, unique) instead of `c1` to `cN`, for example the shape ids of an icon sheet. Layered SVG, PDF, AI and PSD show them as layer names.
 
 ### `ShapeItem`
 
