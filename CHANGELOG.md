@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - Download packs on every GitHub Release (ADR 0026): all fonts and one ZIP per font kind (static, variable, colour, web, Leet, TTX), the icons in each format (SVG with a sprite, Inkscape SVG, PDF, AI, EPS, PSD, PNG at four sizes, Figma SVG) and packs for Illustrator, Inkscape, Photoshop, CorelDRAW, Affinity, GIMP, Krita and Figma. Each pack has one file per icon and an all-icons file with one named layer per icon. Built by `just packs`.
@@ -20,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Security
 
 - Dev dependencies: glob is overridden to 14.0.6 (GHSA-qxr8-q827-836c, through lighthouse). GHSA-ghv9-86vm-4v8m in cross-spawn (ESLint only, Windows only) is accepted until its fix passes the 7-day release age on 2026-12-05.
+- Dev dependencies: minimatch is overridden to 11.0.9 (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, through ESLint), ws to 8.23.0 (GHSA-37g9-w4hg-h9qr, through happy-dom) and terser to 5.51.4 (GHSA-6jpm-p5cq-9q44, through vite). None reach the published packages.
 
 ## [1.0.1] - 2026-11-29
 
@@ -238,7 +241,8 @@ The first release candidate of Deq.
 - `pnpm audit` and dependency review allow GHSA-fc5q-39xc-vjpf (picomatch ReDoS, no patched release, build tools only); remove when a fix ships (ADR 0004).
 - The CLIs accept integers of up to 10 digits (seeds up to 4294967295), and a list flag without choices may repeat items.
 
-[Unreleased]: https://github.com/kanilabs/deq/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/kanilabs/deq/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/kanilabs/deq/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/kanilabs/deq/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kanilabs/deq/compare/v1.0.0-rc.1...v1.0.0
 [1.0.0-rc.1]: https://github.com/kanilabs/deq/releases/tag/v1.0.0-rc.1
