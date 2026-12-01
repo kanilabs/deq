@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+
+- Dev dependencies: glob is overridden to 14.0.6 (GHSA-qxr8-q827-836c, through lighthouse). GHSA-ghv9-86vm-4v8m in cross-spawn (ESLint only, Windows only) is accepted until its fix passes the 7-day release age on 2026-12-05.
+
 ## [1.0.1] - 2026-11-29
 
 ### Added

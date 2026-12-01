@@ -26,7 +26,10 @@ overrides:
   "minimatch@>=7.0.0 <11.0.1": "11.0.3"
   # glob 11 (from workbox-build) finds no files with minimatch 11 (above); glob 14 is built for it.
   # Remove when workbox-build depends on glob 14+.
-  "workbox-build>glob": "14.0.4"
+  "workbox-build>glob": "14.0.6"
+  # GHSA-qxr8-q827-836c (moderate): glob 13.0.5 to 14.0.5 skip braceExpandMax for `ignore`.
+  # Reached through lighthouse > @sentry/node > @sentry/bundler-plugins. Remove when it uses 14.0.6+.
+  "glob@>=13.0.5 <14.0.6": "14.0.6"
 
 auditConfig:
   ignoreGhsas:
@@ -34,3 +37,7 @@ auditConfig:
     # (typescript-eslint, astro > unstorage > anymatch), never shipped to the site (ADR 0004).
     # Remove when a fixed picomatch is released; mirrored in ci.yml dependency review.
     - GHSA-fc5q-39xc-vjpf
+    # GHSA-ghv9-86vm-4v8m (cross-spawn, Windows batch-file injection): reached only by ESLint, a dev
+    # tool, and CI runs on Linux. The fix (7.1.0, 2026-11-28) is younger than minimumReleaseAge.
+    # Temporary: on 2026-12-05 replace this with a cross-spawn 7.1.x override; mirrored in ci.yml.
+    - GHSA-ghv9-86vm-4v8m
