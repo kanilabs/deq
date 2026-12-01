@@ -82,6 +82,11 @@ export interface SceneItem {
   readonly title?: string;
   /** Base file name (kebab case). Default: `deq-scene`. */
   readonly name?: string;
+  /**
+   * One layer name per cell (kebab case, unique) instead of `c1` to `cN`, for example the
+   * shape ids of an icon sheet. Layered SVG, PDF, AI and PSD show them as layer names.
+   */
+  readonly layerNames?: readonly string[];
 }
 
 /**
@@ -219,6 +224,39 @@ function checkScene(scene: unknown): Scene {
   return r.output as Scene;
 }
 
+/** Rename the `cN` layers of a prepared scene to `names` (checked: one per layer, unique). */
+function renameLayers(prepared: Prepared, names: unknown): Prepared {
+  const fail = (issue: string): never => {
+    throw new DeqError("INVALID_OPTIONS", `invalid export item: ${issue}`, [issue]);
+  };
+  if (!Array.isArray(names) || names.length !== prepared.layers.length) {
+    fail(`layerNames: must list one name per cell (${String(prepared.layers.length)})`);
+  }
+  const list = names as unknown[];
+  const map = new Map<string, string>();
+  const seen = new Set<string>();
+  list.forEach((name, i) => {
+    if (typeof name !== "string" || name.length > 64 || !NAME.test(name)) {
+      fail(`layerNames.${String(i)}: must be kebab case, at most 64 characters`);
+    }
+    const n = name as string;
+    if (seen.has(n)) fail(`layerNames.${String(i)}: ${n} is used twice`);
+    seen.add(n);
+    map.set(prepared.layers[i] ?? "", n);
+  });
+  const to = (layer: string): string => map.get(layer) ?? layer;
+  const layerColors: Record<string, string> = {};
+  for (const [layer, color] of Object.entries(prepared.options.layerColors)) {
+    layerColors[to(layer)] = color;
+  }
+  return {
+    ...prepared,
+    options: { ...prepared.options, layerColors },
+    items: prepared.items.map((f) => ({ ...f, layer: to(f.layer) })),
+    layers: prepared.layers.map(to),
+  };
+}
+
 function resolveScene(item: LeetItem | PatternItem | SceneItem, defaults: RenderOptions): Resolved {
   const base = sceneDefaults(defaults);
   let name: string;
@@ -232,6 +270,7 @@ function resolveScene(item: LeetItem | PatternItem | SceneItem, defaults: Render
     name = checkName(item.name ?? "deq-scene");
     svg = sceneSvg(scene, merged, title);
     prepared = prepareScene(scene, merged, title);
+    if (item.layerNames !== undefined) prepared = renameLayers(prepared, item.layerNames);
     options = merged;
   } else if ("leet" in item) {
     const merged = { ...base, ...item.options } as LeetOptions;

@@ -58,19 +58,25 @@ def test_build(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert names == [
         "DeqIcons-Regular.otf",
         "DeqIcons-Regular.ttf",
+        "DeqIcons-Regular.woff",
         "DeqIcons-Regular.woff2",
         "DeqIconsColor-Regular.ttf",
+        "DeqIconsColor-Regular.woff",
         "DeqIconsColor-Regular.woff2",
         "DeqIcons[DOTS,wght].ttf",
+        "DeqIcons[DOTS,wght].woff",
         "DeqIcons[DOTS,wght].woff2",
         "DeqLeet-Regular.otf",
         "DeqLeet-Regular.ttf",
+        "DeqLeet-Regular.woff",
         "DeqLeet-Regular.woff2",
         "codepoints.json",
         "deq-icons.css",
         "deq-leet.css",
         "leet-codepoints.json",
+        "ttx",
     ]
+    assert len(list((repo / "dist" / "ttx").glob("*.ttx"))) == 6
     used = json.loads((repo / "dist" / "leet-codepoints.json").read_text("utf-8"))
     assert used["codepoints"]["latin"]["A"]["advanced"] == ["F001", "F002"]
     assert f"wrote {Path('dist', 'DeqIcons-Regular.ttf')}" in capsys.readouterr().out

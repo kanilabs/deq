@@ -14,6 +14,7 @@ const PAGES = [
   "icons/kurdish-sun/",
   "flag/",
   "fonts/",
+  "download/",
   "brand/",
   "about/",
   "docs/",
@@ -231,6 +232,36 @@ test("SEO files are served", async ({ request }) => {
   }
   const og = await request.get("og/icons/kurdish-sun.png");
   expect(og.headers()["content-type"]).toContain("image/png");
+});
+
+test("downloads: release packs of this version, per-icon formats and the footer", async ({
+  page,
+  request,
+}) => {
+  await page.goto("download/");
+  const links = page.locator("a.pack-link");
+  await expect(links).toHaveCount(23);
+  const href = await links.first().getAttribute("href");
+  expect(href).toMatch(
+    /^https:\/\/github\.com\/kanilabs\/deq\/releases\/download\/v(\d+\.\d+\.\d+\S*)\/deq-fonts-\1\.zip$/u,
+  );
+  // The footer names the same release the packs come from.
+  const footer = page.locator(".site-footer a[href*='/releases/tag/v']");
+  expect(href).toContain(`/${(await footer.textContent()) ?? "?"}/`);
+
+  await page.goto("icons/kurdish-sun/");
+  await expect(page.locator(".formats a")).toHaveCount(4);
+  for (const [path, needle] of [
+    ["download/svg/kurdish-sun.svg", "<svg"],
+    ["download/svg-inkscape/kurdish-sun.svg", "inkscape:groupmode"],
+    ["download/pdf/kurdish-sun.pdf", "%PDF-"],
+    ["download/ai/kurdish-sun.ai", "%PDF-"],
+    ["download/eps/kurdish-sun.eps", "%!PS-Adobe"],
+  ] as const) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect((await res.body()).toString("latin1"), path).toContain(needle);
+  }
 });
 
 test("brand files are served: favicon.ico, kits, PNGs, video and store screenshots", async ({

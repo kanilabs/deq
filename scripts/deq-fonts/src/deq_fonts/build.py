@@ -3,8 +3,9 @@
 * ``DeqIcons-Regular.{otf,ttf,woff2}``: static, stroke width 2 (the icon default).
 * ``DeqIcons[DOTS,wght].{ttf,woff2}``: variable; ``wght`` 100-900 maps to stroke widths
   0.5-3 and ``DOTS`` 50-200 scales the dot radius in percent.
-* ``DeqIconsColor-Regular.{ttf,woff2}``: COLRv1 with CPAL palettes (light, dark, monochrome)
-  and an OT-SVG fallback for renderers without COLRv1.
+* ``DeqIconsColor-Regular.{ttf,woff,woff2}``: COLRv1 with CPAL palettes (light, dark,
+  monochrome), COLRv0 layer records for renderers that know only v0, and an OT-SVG table for
+  renderers without COLR (Adobe apps among them).
 
 Each icon has a Private Use Area code point (``fonts/codepoints.json``) and ligatures for its
 id, its aliases and its ASCII Kurmanji name, so typing ``roj`` shows the half sun.
@@ -20,7 +21,7 @@ from io import BytesIO
 from pathlib import Path
 from typing import Any
 
-from fontTools.colorLib.builder import buildCOLR, buildCPAL
+from fontTools.colorLib.builder import buildCOLR, buildCPAL, populateCOLRv0
 from fontTools.designspaceLib import (
     AxisDescriptor,
     DesignSpaceDocument,
@@ -432,7 +433,7 @@ def _hex(color: str) -> tuple[float, float, float, float]:
 
 
 def color_font(shapes: Sequence[Shape], codepoints: Mapping[str, str], version: str) -> TTFont:
-    """``DeqIconsColor-Regular.ttf``: COLRv1 layers with CPAL palettes, plus OT-SVG."""
+    """``DeqIconsColor-Regular.ttf``: COLRv1 and COLRv0 layers with CPAL palettes, plus OT-SVG."""
     gl = glyphs(shapes, codepoints)
     layer_glyphs: list[Glyph] = []
     paints: dict[str, list[tuple[str, int]]] = {}
@@ -465,6 +466,9 @@ def color_font(shapes: Sequence[Shape], codepoints: Mapping[str, str], version: 
         },
         version=1,
     )
+    # The same layers as v0 records: a COLRv1 renderer reads the BaseGlyphList first, a
+    # v0-only renderer reads these.
+    populateCOLRv0(tt["COLR"].table, paints, tt.getReverseGlyphMap())
     tt["CPAL"] = buildCPAL(
         [[_hex(c) for c in colors] for colors in PALETTES.values()],
         paletteTypes=PALETTE_TYPES,
@@ -497,12 +501,28 @@ def svg_table(tt: TTFont, paints: Mapping[str, Sequence[tuple[str, int]]]) -> ta
     return table
 
 
-def woff2(tt: TTFont) -> bytes:
-    """The font as WOFF2."""
+def _web(tt: TTFont, flavor: str) -> bytes:
     buf = BytesIO()
     clone = TTFont(BytesIO(_save(tt)))
-    clone.flavor = "woff2"
+    clone.flavor = flavor
     clone.save(buf)
+    return buf.getvalue()
+
+
+def woff2(tt: TTFont) -> bytes:
+    """The font as WOFF2."""
+    return _web(tt, "woff2")
+
+
+def woff(tt: TTFont) -> bytes:
+    """The font as WOFF 1.0, for browsers without WOFF2."""
+    return _web(tt, "woff")
+
+
+def ttx(tt: TTFont) -> bytes:
+    """The font as TTX, fontTools' XML form, for reading and diffing the tables."""
+    buf = BytesIO()
+    TTFont(BytesIO(_save(tt))).saveXML(buf, newlinestr="\n")
     return buf.getvalue()
 
 
@@ -513,15 +533,20 @@ def _save(tt: TTFont) -> bytes:
 
 
 def write(fonts: Mapping[str, TTFont], out: Path) -> list[Path]:
-    """Save fonts (and a WOFF2 of each TrueType font) to ``out``."""
+    """Save fonts to ``out``, a WOFF2 and a WOFF of each TrueType font, and ``ttx/<name>.ttx``."""
     out.mkdir(parents=True, exist_ok=True)
+    (out / "ttx").mkdir(exist_ok=True)
     written = []
     for name, tt in fonts.items():
         path = out / name
         path.write_bytes(_save(tt))
         written.append(path)
         if name.endswith(".ttf"):
-            web = path.with_suffix(".woff2")
-            web.write_bytes(woff2(tt))
-            written.append(web)
+            for suffix, data in ((".woff2", woff2(tt)), (".woff", woff(tt))):
+                web = path.with_suffix(suffix)
+                web.write_bytes(data)
+                written.append(web)
+        dump = out / "ttx" / f"{path.stem}{path.suffix.replace('.', '-')}.ttx"
+        dump.write_bytes(ttx(tt))
+        written.append(dump)
     return written

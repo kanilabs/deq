@@ -2,14 +2,14 @@
 
 Three fonts carry every Deq shape, and a fourth writes text as Deq Leet:
 
-| Font                 | Files                                    | Use it for                                    |
-| -------------------- | ---------------------------------------- | --------------------------------------------- |
-| Deq Icons            | `DeqIcons-Regular.otf`, `.ttf`, `.woff2` | One-colour icons at the default stroke width. |
-| Deq Icons (variable) | `DeqIcons[DOTS,wght].ttf`, `.woff2`      | Any stroke weight and dot size.               |
-| Deq Icons Color      | `DeqIconsColor-Regular.ttf`, `.woff2`    | Icons in the Kurdish flag colours.            |
-| Deq Leet             | `DeqLeet-Regular.otf`, `.ttf`, `.woff2`  | Text written as Deq Leet (see below).         |
+| Font                 | Files                                             | Use it for                                    |
+| -------------------- | ------------------------------------------------- | --------------------------------------------- |
+| Deq Icons            | `DeqIcons-Regular.otf`, `.ttf`, `.woff2`, `.woff` | One-colour icons at the default stroke width. |
+| Deq Icons (variable) | `DeqIcons[DOTS,wght].ttf`, `.woff2`, `.woff`      | Any stroke weight and dot size.               |
+| Deq Icons Color      | `DeqIconsColor-Regular.ttf`, `.woff2`, `.woff`    | Icons in the Kurdish flag colours.            |
+| Deq Leet             | `DeqLeet-Regular.otf`, `.ttf`, `.woff2`, `.woff`  | Text written as Deq Leet (see below).         |
 
-The built files, `deq-icons.css`, `deq-leet.css`, `codepoints.json` and `leet-codepoints.json` are attached to each GitHub release as `deq-fonts-<version>.zip`. They are not committed; until the first release, build them with `just fonts`. The fonts are licensed under GPL-3.0-or-later with the Font Exception, so you can embed them in websites, apps and documents under any license (see [`fonts/LICENSE.md`](../../fonts/LICENSE.md)).
+Every font also comes as a TTX file (`ttx/<font>-<ext>.ttx`): the font's tables as XML, for reading and comparing versions. The built files, `deq-icons.css`, `deq-leet.css`, `codepoints.json` and `leet-codepoints.json` are attached to each GitHub release as `deq-fonts-<version>.zip`, and again one kind per ZIP: `deq-fonts-static`, `-variable`, `-color`, `-web`, `-leet` and `-ttx`, each followed by `-<version>.zip` (see [Downloads](https://kanilabs.github.io/deq/download/)). They are not committed; until the first release, build them with `just fonts`. The fonts are licensed under GPL-3.0-or-later with the Font Exception, so you can embed them in websites, apps and documents under any license (see [`fonts/LICENSE.md`](../../fonts/LICENSE.md)).
 
 This page is the technical reference. For a short how-to, see the [Fonts guide](../guide/fonts.md).
 
@@ -57,11 +57,11 @@ Named instances: Thin (100), ExtraLight, Light, Regular (400), Medium, SemiBold,
 }
 ```
 
-Browsers without variable fonts fall back to `DeqIcons-Regular.woff2`.
+Browsers without variable fonts fall back to `DeqIcons-Regular.woff2`, and browsers without WOFF2 to the `.woff` files.
 
 ### Colour palettes
 
-The colour font is COLRv1 with an OT-SVG copy for renderers that lack COLRv1. It has three CPAL palettes:
+The colour font is COLRv1, with COLRv0 layers (flat colours from the same palettes) for renderers that only know COLRv0, such as older Windows and Office versions, and an OT-SVG copy for renderers that lack both. It has three CPAL palettes:
 
 | Index | Name       | Colours                                                         |
 | ----- | ---------- | --------------------------------------------------------------- |

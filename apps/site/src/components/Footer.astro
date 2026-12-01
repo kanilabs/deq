@@ -1,20 +1,58 @@
 ---
-/** Starlight's footer plus the site footer: licence, source and the update prompt. */
+/**
+ * Starlight's footer plus the site footer: author, source, docs, downloads, site, the release
+ * this build comes from (linked to its GitHub Release), the licence and the update prompt.
+ */
 import Default from "@astrojs/starlight/components/Footer.astro";
 
-import { CATALOGS, isLocale } from "../i18n/index.ts";
+import { REPO, releaseUrl } from "../../../../scripts/packs.ts";
+import { isLocale, localizedPath, useTranslations } from "../i18n/index.ts";
+import { VERSION } from "../lib/version.ts";
 import PwaUpdate from "./PwaUpdate.astro";
 
 const locale = isLocale(Astro.locals.starlightRoute.locale) ? Astro.locals.starlightRoute.locale : "en";
-const t = CATALOGS[locale];
+const t = useTranslations(locale);
+// "Made with {heart} by {author}": split around the placeholders so each locale keeps its word order.
+const made = t("footer.made").split(/(\{heart\}|\{author\})/u);
+const links = [
+  { href: REPO, text: t("footer.source") },
+  { href: localizedPath(locale, "docs/"), text: t("footer.docs") },
+  { href: localizedPath(locale, "download/"), text: t("footer.downloads") },
+  { href: localizedPath(locale), text: t("footer.site") },
+];
 ---
 
 <Default />
-<div class="site-footer">
+<footer class="site-footer">
   <p>
-    GPL-3.0-or-later · <a href="https://github.com/kanilabs/deq">{t["about.source"]}</a>
+    {
+      made.map((part) =>
+        part === "{heart}" ? (
+          <span class="heart" role="img" aria-label={t("footer.love")}>
+            ♥
+          </span>
+        ) : part === "{author}" ? (
+          <a href="https://github.com/0xdolan" lang="en">
+            0xdolan
+          </a>
+        ) : (
+          part
+        ),
+      )
+    }
+    {
+      links.map((l) => (
+        <>
+          <span aria-hidden="true"> · </span>
+          <a href={l.href}>{l.text}</a>
+        </>
+      ))
+    }
+    <span aria-hidden="true"> · </span>
+    <a href={releaseUrl(VERSION)} title={t("footer.version", { version: VERSION })} dir="ltr">v{VERSION}</a>
   </p>
-</div>
+  <p>GPL-3.0-or-later</p>
+</footer>
 <PwaUpdate />
 
 <style>
@@ -24,5 +62,11 @@ const t = CATALOGS[locale];
     border-top: 1px solid var(--sl-color-hairline);
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
+  }
+  .site-footer a {
+    color: var(--sl-color-text-accent);
+  }
+  .site-footer p {
+    margin: 0 0 var(--deq-space-2);
   }
 </style>

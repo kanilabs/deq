@@ -12,6 +12,7 @@
         "$TURBO_ROOT$/assets/video/**",
         "$TURBO_ROOT$/assets/.generated/**",
         "$TURBO_ROOT$/fonts/dist/**",
+        "$TURBO_ROOT$/scripts/packs.ts",
         "$TURBO_ROOT$/spec/**"
       ]
     }

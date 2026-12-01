@@ -14,16 +14,16 @@ Deq comes with two font families. **Deq Icons** has every shape as a glyph, in a
 
 ## Which font
 
-- **Static**: one weight, as OTF, TTF and WOFF2. Works everywhere.
+- **Static**: one weight, as OTF, TTF, WOFF2 and WOFF. Works everywhere.
 - **Variable**: a weight axis (`wght`) and a dot size axis (`DOTS`), for apps that support variable fonts.
-- **Colour**: COLRv1 in the flag colours, with an OT-SVG fallback.
+- **Colour**: COLRv1 in the flag colours, with COLRv0 and OT-SVG fallbacks.
 - **Deq Leet**: a monospaced text font for Latin, Kurmanji and Sorani, with alternative glyphs in the stylistic sets `ss01` to `ss03`. See [Deq Leet](leet.md).
 
 Install either the static or the variable Deq Icons, not both, so apps don't list the family twice.
 
 ## Download
 
-The fonts are released as `deq-fonts-<version>.zip` on the [releases page](https://github.com/kanilabs/deq/releases). Until the first release, build them from the repository with `just fonts`; they are written to `fonts/dist/`.
+Every release has the fonts as `deq-fonts-<version>.zip`, and one ZIP per kind (static, variable, colour, web, Leet and TTX source dumps). The [Downloads page](https://kanilabs.github.io/deq/download/) links them for the current version; older versions are on the [releases page](https://github.com/kanilabs/deq/releases). To build them from the repository, run `just fonts`; they are written to `fonts/dist/`.
 
 ## Install
 

@@ -14,7 +14,7 @@ What Deq 1.0 deliberately does not do, or cannot do on its current platform. Eac
 - **Single maintainer.** Scorecard's Code-Review alert stays open while most changes have no second reviewer.
 - **GitHub secret scanning is off.** gitleaks scans history and the working tree in CI. Turning on secret scanning and push protection is recommended.
 - **Long-lived registry tokens** (`NPM_TOKEN`, `CARGO_REGISTRY_TOKEN`) remain until trusted publishing is set up on npm and crates.io.
-- **One accepted advisory:** GHSA-fc5q-39xc-vjpf in picomatch, used only by build tools, has no fix yet.
+- **Accepted advisories:** GHSA-fc5q-39xc-vjpf in picomatch, used only by build tools, has no fix yet. GHSA-ghv9-86vm-4v8m in cross-spawn (ESLint only, Windows only) is accepted until its fix is 7 days old on 2026-12-05.
 
 ## Features
 
