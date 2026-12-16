@@ -17,6 +17,11 @@ function icon(attrs: Record<string, string>): HTMLElement {
   return el;
 }
 
+function deqIcon(el: HTMLElement): DeqIconElement {
+  if (!(el instanceof DeqIconElement)) throw new Error("not a DeqIconElement");
+  return el;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
@@ -64,7 +69,7 @@ describe("<deq-icon>", () => {
   });
 
   it("draws custom icon data from the icon property", () => {
-    const el = document.createElement("deq-icon") as DeqIconElement;
+    const el = deqIcon(document.createElement("deq-icon"));
     el.icon = { ...rojHalfSun, node: [["circle", { cx: "12", cy: "12", r: "3" }]] };
     document.body.append(el);
     expect(el.icon.node).toHaveLength(1);
@@ -78,7 +83,7 @@ describe("<deq-icon>", () => {
   });
 
   it("throws for unknown names and clears the element", () => {
-    const el = icon({ name: "roj-half-sun" }) as DeqIconElement;
+    const el = deqIcon(icon({ name: "roj-half-sun" }));
     el.setAttribute("name", "toString");
     expect(el.childElementCount).toBe(0);
     expect(() => {
@@ -88,7 +93,7 @@ describe("<deq-icon>", () => {
   });
 
   it("stays empty for invalid attributes", () => {
-    const el = icon({ name: "roj-half-sun", color: "url(#x)" }) as DeqIconElement;
+    const el = deqIcon(icon({ name: "roj-half-sun", color: "url(#x)" }));
     expect(el.childElementCount).toBe(0);
     expect(() => {
       el.update();
