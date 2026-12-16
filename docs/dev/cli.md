@@ -18,4 +18,6 @@ deq flag --variant outline
 deq completion zsh > ~/.zfunc/_deq
 ```
 
+Without a package manager, take a `deq` binary for Linux, macOS or Windows, or the `deq-cli` Debian package, from the [releases page](https://github.com/kanilabs/deq/releases). These are the Rust tool; the Debian package also installs the `deq(1)` man page.
+
 The Node.js tool writes every export format. The Python and Rust tools write `svg`, `svg-layered`, `svg-sprite`, `pdf`, `png`, `jpg`, `webp` and `ico`, and exit with code 4 for other formats.

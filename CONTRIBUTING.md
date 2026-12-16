@@ -34,6 +34,27 @@ just ci
 
 This runs linting, type checks, tests with coverage gates, builds, dependency audits and a secret scan, the same as GitHub CI.
 
+## Keeping the docs current
+
+A change is finished when the pages that describe it are updated **in the same pull request**. Find your change here:
+
+| You changed                                        | Update                                                                                                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Anything a user can notice                         | `CHANGELOG.md` under `[Unreleased]`, and the guide for it in `docs/guide/`, with its drafts in `docs/ckb/guide/` and `docs/kmr/guide/`         |
+| A page on the website                              | The Website table in `README.md`, the strings in all three `apps/site/src/i18n/messages/` files, and the layout notes in `apps/site/README.md` |
+| A package, or its exports or options               | Its `README.md`, the Packages table in `README.md`, `docs/dev/packages.md`, then `just api-docs`                                               |
+| A CLI command or flag                              | `spec/cli.json` (then regenerate), the three CLI READMEs and `docs/dev/cli.md`                                                                 |
+| An export format or a shape                        | The counts in the READMEs and docs, `packages/exporters/README.md`, `docs/guide/exporting.md` and the guides in `docs/tools/` that use it      |
+| A download pack                                    | `scripts/packs.ts`, the `download.pack.*` strings, `docs/dev/releasing.md` and the tool's guide in `docs/tools/`                               |
+| A font                                             | `docs/fonts/README.md`, `docs/guide/fonts.md` and `docs/dev/fonts.md`                                                                          |
+| How the site looks                                 | `just screenshots`, and commit the new images                                                                                                  |
+| A new docs page                                    | A link in `README.md`, in `docs/index.md` and, if it is translated, in `docs/{ckb,kmr}/index.md`                                               |
+| A workflow, a `just` recipe or the release process | `docs/dev/setup.md`, `docs/dev/testing.md` or `docs/dev/releasing.md`                                                                          |
+
+READMEs of published packages are shown on npm, PyPI and crates.io, so they use full `https://` links. Don't write a version or a release status by hand in a README: use the registry badges or link to the changelog.
+
+`scripts/test/docs.test.ts` runs with `pnpm test` and in CI. It fails on broken links, guides, website pages or packages missing from the READMEs and indexes, wrong shape and format counts, unknown `just` recipes and out-of-date status wording. It cannot tell whether the text is right, so read the pages you touched.
+
 ## Code standards
 
 - **TypeScript**: `strict` plus extra checks; no `any`; ESLint `strictTypeChecked`.

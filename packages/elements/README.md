@@ -29,6 +29,6 @@ npm install @0xdolan/deq-elements
 
 An unknown name or an invalid attribute leaves the element empty; `element.update()` throws a `DeqError` with the reason. Set the `icon` property to draw custom `DeqIcon` data. `defineDeqElements("my-icon")` registers another tag name. Importing the package on a server is safe; `define` does nothing there.
 
-Without a bundler, load the self-contained bundle from a CDN (with SRI): see [docs/cdn.md](../../docs/cdn.md).
+Without a bundler, load the self-contained bundle from a CDN (with SRI): see [docs/cdn.md](https://github.com/kanilabs/deq/blob/main/docs/cdn.md).
 
-License: GPL-3.0-or-later. Example app: [`examples/elements`](../../examples/elements).
+License: GPL-3.0-or-later. Example app: [`examples/elements`](https://github.com/kanilabs/deq/tree/main/examples/elements).

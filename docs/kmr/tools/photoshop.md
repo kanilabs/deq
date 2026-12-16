@@ -16,6 +16,7 @@ Photoshop bi pîkselan dixebite, ji ber vê yekê pelê li gorî tiştê ku paş
 - `psd` ji [Stûdyoyê](../guide/exporting.md) ji bo her qateke şiklê qateke pîkselan heye, bi her pîvana ku di bin **Pîvan** de hildibijêrî (1× heta 4×).
 - **PDF** şiklê wek vektor diparêze. Di Photoshop de dema tê danîn dibe Smart Object ku bi mezinkirinê şêlû nabe.
 - **PNG** wêneyekî tenê yê rûxandî ye.
+- **Hemû îkon bi hev re**: paketa Photoshop (`deq-for-photoshop-<version>.zip`) li ser [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/).
 
 ## Vekirin
 

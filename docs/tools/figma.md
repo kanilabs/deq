@@ -11,6 +11,7 @@ sidebar:
 
 - The `figma` format in the [Studio](../guide/exporting.md) (Data group) is an SVG made for Figma: each shape layer is a group named after it, and `currentColor` is replaced by real colours, because Figma has no text colour to inherit.
 - Any other Deq SVG works too, but `currentColor` parts may come in black.
+- **Every icon at once**: the Figma pack (`deq-for-figma-<version>.zip`) on the [Downloads page](https://kanilabs.github.io/deq/download/).
 
 ## Import
 

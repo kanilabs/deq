@@ -16,6 +16,7 @@ Affinity ئێستا یەک بەرنامەی بەخۆڕاییە لە Canva بۆ M
 - `svg-layered` لە [ستۆدیۆ](../guide/exporting.md)، یان `deq render kurdish-sun --layered --out kurdish-sun.svg`، یەک گرووپی ناودار بۆ هەر چینێکی شێوەکە هەیە.
 - `pdf` یەک چینی PDF بۆ هەر چینێکی شێوەکە هەیە.
 - **داگرتنی SVG** لە پەڕەی ئایکۆندا SVG ێکی سادە دەدات.
+- **هەموو ئایکۆنەکان پێکەوە**: پاکێجی Affinity (`deq-for-affinity-<version>.zip`) لە [پەڕەی داگرتنەکان](https://kanilabs.github.io/deq/ckb/download/).
 
 ## کردنەوە لەگەڵ چینەکان
 

@@ -50,6 +50,7 @@ description: Rules for writing Deq story, history, shape meanings and sources, a
 
 ## Docs (`docs/`, ADR 0020)
 
+- Docs change in the same PR as the code they describe: follow the table in `CONTRIBUTING.md` ("Keeping the docs current"); `scripts/test/docs.test.ts` checks links, indexes, counts and status wording.
 - User guides are `docs/guide/<slug>.md` with `title`, `description` and `sidebar.order`. Every guide has ckb and kmr drafts with the same file name. Link every new page from the README Documentation section.
 - Describe only what the UI does. Check labels in `src/i18n/messages/en.ts` and behaviour in the code. Never document a planned feature as shipped.
 - Use plain relative links to repository files; the site rewrites them. Embed screenshots with `<picture>` (dark `<source>`, light `<img>` with alt text, `width`, `height`, `loading="lazy"`), leaving a blank line after `</picture>`.

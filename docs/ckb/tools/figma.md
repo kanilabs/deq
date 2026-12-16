@@ -13,6 +13,7 @@ sidebar:
 
 - فۆرماتی `figma` لە [ستۆدیۆ](../guide/exporting.md) (گرووپی Data) SVG ێکە بۆ Figma: هەر چینێکی شێوەکە گرووپێکە بە ناوی خۆی، و `currentColor` بە ڕەنگی ڕاستەقینە گۆڕدراوە، چونکە Figma ڕەنگی دەقی نییە بۆ میراتگرتن.
 - هەر SVG ێکی تری دەقیش کار دەکات، بەڵام بەشەکانی `currentColor` لەوانەیە ڕەش بێن.
+- **هەموو ئایکۆنەکان پێکەوە**: پاکێجی Figma (`deq-for-figma-<version>.zip`) لە [پەڕەی داگرتنەکان](https://kanilabs.github.io/deq/ckb/download/).
 
 ## هێنان
 

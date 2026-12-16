@@ -13,6 +13,7 @@ sidebar:
 
 - Formata `figma` di [Stûdyoyê](../guide/exporting.md) de (koma Data) SVGyek e ji bo Figma: her qateke şiklê komek e bi navê xwe, û `currentColor` bi rengên rastîn hatiye guhertin, ji ber ku Figma rengekî nivîsê tune ye ku jê mîras bigire.
 - Her SVGyeke din a Deqê jî dixebite, lê parçeyên `currentColor` dibe ku reş bên.
+- **Hemû îkon bi hev re**: paketa Figma (`deq-for-figma-<version>.zip`) li ser [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/).
 
 ## Anîn
 

@@ -40,6 +40,7 @@ Her şiklî rûpela xwe heye: pêşdîtin, navên wî bi sê zimanan, etîket, p
 ## Tiştekî çêke
 
 - [Stûdyo](studio.md): şiklan li ser kanvasekê deyne, bike yek û şêwaz bide wan.
+- [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/): hemû îkon bi yek formatê, an amade ji bo yek amûra sêwiranê, wek ZIP.
 - [Şiklên taybet](custom-shapes.md): motîfa xwe ji beş û rêçan xêz bike, an SVGyekê bîne.
 - [Deq Leet](leet.md): nivîsê bi motîfên Deqê binivîse.
 - [Çêkerê nexşan](generate.md): ji tovekê bend, tor, gulok û kenaran çêke.

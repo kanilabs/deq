@@ -17,6 +17,8 @@ sidebar:
 | Spec       | `uv run deq-spec lint`            | deq-spec           | no errors                                                             |
 | Assets     | `uv run deq-assets verify`        | deq-assets         | every image matches the manifest                                      |
 
+`pnpm test` also runs `scripts/test/`: the version, release note and download pack tests, and `docs.test.ts`, which checks the READMEs and docs ([keeping the docs current](../../CONTRIBUTING.md#keeping-the-docs-current)).
+
 `just test` runs all five. One package: `pnpm --filter @0xdolan/deq-core test`. Vitest resolves the other packages from their `dist/` folders, so build a package after changing it (`turbo test` does this for you).
 
 The `test` CI job runs the unit tests on Linux, macOS and Windows.
