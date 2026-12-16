@@ -300,4 +300,4 @@ jobs:
         with:
           fail-on-severity: moderate
           # Same exceptions as pnpm-workspace.yaml auditConfig (ADR 0004); remove together.
-          allow-ghsas: GHSA-fc5q-39xc-vjpf, GHSA-ghv9-86vm-4v8m
+          allow-ghsas: GHSA-fc5q-39xc-vjpf

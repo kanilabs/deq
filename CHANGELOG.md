@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+
+- Rust: `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659).
+- Dev dependencies: cross-spawn is overridden to 7.1.1 (GHSA-ghv9-86vm-4v8m, no longer accepted, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f), css-what to 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff), semver to 7.8.6 (GHSA-rfgr-cjwv-66j6) and minimatch to 11.0.10 (GHSA-3924-r96c-gp9w); filelock is 4.4.1. None reach the published packages.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
