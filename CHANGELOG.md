@@ -22,6 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - README: install commands, a table of the website's pages, live version badges for every package and links to the downloads. The "pre-alpha" status and the phase roadmap are gone.
 - Docs: the Downloads page and the design-tool packs are linked from getting started, the tool guides (with Sorani and Kurmanji drafts) and the docs index, `deq-generator` is in the packages guide, and the command line guide covers the binaries and the Debian package.
 - Package READMEs use full links, so they work on npm.
+- Website: Starlight 0.43.1.
+- Dev dependencies and GitHub Actions: the compatible updates from #45, #46 and #50.
 
 ### Security
 
