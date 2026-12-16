@@ -16,6 +16,7 @@ Inkscape bi SVG dixebite, formata bingehîn a Deqê, ji ber vê yekê her tişt�
 - **Layered SVG** her parçeyek şiklê wek qateke Inkscape dihêle. Wê ji [Stûdyoyê](../guide/exporting.md) (formata `svg-layered`) an bi rêza fermanê derxe: `deq render kurdish-sun --layered --out kurdish-sun.svg`.
 - Derxistinên **PDF** û **AI** heman qatan wek qatên PDF diparêzin.
 - **SVG daxe** li ser rûpela îkonê SVGyeke hêsan bê qat dide, ku ji bo bikaranîna yek rengî baş e.
+- **Hemû îkon bi hev re**: paketa Inkscape (`deq-for-inkscape-<version>.zip`) li ser [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/).
 
 Heke tu dixwazî li ser torê ji nû ve xêz bikî, bi 24 px ya standard derxe: wê demê pîkselek yekîneyeke torê ye.
 

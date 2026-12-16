@@ -21,7 +21,7 @@ Open [Icons](https://kanilabs.github.io/deq/icons/) to see every shape. Type in 
   <img src="../../apps/site/public/screens/icons-en-light.webp" alt="The icon list with the filter field, the category menu and a grid of shapes." width="1280" height="800" loading="lazy" />
 </picture>
 
-Each shape has its own page with a preview, its names in three languages, its tags, parameters and font code point, a **Download SVG** button and a **Usage** example.
+Each shape has its own page with a preview, its names in three languages, its tags, parameters and font code point, a **Download SVG** button, the same icon in other formats (Inkscape SVG, PDF, AI and EPS) and a **Usage** example.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/icon-en-dark.webp" />
@@ -31,6 +31,7 @@ Each shape has its own page with a preview, its names in three languages, its ta
 ## Use it in a project
 
 - **Copy the SVG.** **Download SVG** saves the shape at its default options. To change size, colour or stroke first, open it in the [Studio](studio.md).
+- **Download a pack.** The [Downloads page](https://kanilabs.github.io/deq/download/) has every icon in one format, or ready for one design tool, as a ZIP.
 - **In code.** The **Usage** example shows the React component and the `<deq-icon>` element. The packages for React, Vue, Svelte, web components, Python and Rust are listed in [Packages](../dev/packages.md).
 - **As a font.** Install the icon font and type the shape's name or code point. See [Fonts](fonts.md).
 - **Many formats.** The Studio exports PNG, PDF, AI, PSD, JSX and 17 more formats. See [Exporting](exporting.md).

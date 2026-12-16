@@ -14,6 +14,7 @@ Affinity is now a single free app from Canva for Mac, Windows and iPad. The olde
 - `svg-layered` from the [Studio](../guide/exporting.md), or `deq render kurdish-sun --layered --out kurdish-sun.svg`, has one named group per shape layer.
 - `pdf` has one PDF layer per shape layer.
 - **Download SVG** on an icon page gives a plain SVG.
+- **Every icon at once**: the Affinity pack (`deq-for-affinity-<version>.zip`) on the [Downloads page](https://kanilabs.github.io/deq/download/).
 
 ## Open with layers
 

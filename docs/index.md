@@ -17,6 +17,8 @@ Deq draws traditional Kurdish tattoo (deq) motifs on one 24-unit grid, as icons,
 - [Installing the fonts](guide/fonts.md): the icon and Leet fonts on Linux, macOS and Windows.
 - [Install the site as an app](guide/pwa.md): use Deq offline.
 
+To take every icon in one format, the packs for a design tool or the fonts as a ZIP, use the [Downloads page](https://kanilabs.github.io/deq/download/).
+
 ## For designers
 
 - [The grid and keylines](designer/grid.md): the 24-unit canvas, the live area and the keylines.
@@ -47,5 +49,6 @@ Step-by-step guides to import Deq shapes with their layers, recolour them, chang
 
 ## Project
 
+- [Deq from a CDN](cdn.md), [audits](audits/README.md), [security reviews](security/README.md) and [known limits](audits/known-limits.md)
 - [README](../README.md), [contributing](../CONTRIBUTING.md), [security policy](../SECURITY.md) and [code of conduct](../CODE_OF_CONDUCT.md)
 - [Architecture decisions](decisions/0001-record-architecture-decisions.md) and the [changelog](../CHANGELOG.md)

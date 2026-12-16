@@ -15,6 +15,7 @@ sidebar:
 - **PDF** هەمان چینەکانی هەیە.
 - `svg-layered` یەک گرووپی ناودار بۆ هەر چینێکی شێوەکە هەیە.
 - **داگرتنی SVG** لە پەڕەی ئایکۆندا SVG ێکی سادە دەدات.
+- **هەموو ئایکۆنەکان پێکەوە**: پاکێجی Illustrator (`deq-for-illustrator-<version>.zip`) لە [پەڕەی داگرتنەکان](https://kanilabs.github.io/deq/ckb/download/).
 
 ## کردنەوە
 

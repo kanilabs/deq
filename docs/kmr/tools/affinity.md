@@ -16,6 +16,7 @@ Affinity niha bernameyeke belaş a yekane ye ji Canva ji bo Mac, Windows û iPad
 - `svg-layered` ji [Stûdyoyê](../guide/exporting.md), an `deq render kurdish-sun --layered --out kurdish-sun.svg`, ji bo her qateke şiklê komeke binavkirî heye.
 - `pdf` ji bo her qateke şiklê qateke PDF heye.
 - **SVG daxe** li ser rûpela îkonê SVGyeke hêsan dide.
+- **Hemû îkon bi hev re**: paketa Affinity (`deq-for-affinity-<version>.zip`) li ser [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/).
 
 ## Vekirin bi qatan
 

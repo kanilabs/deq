@@ -28,4 +28,4 @@ Components are named after the catalog id (`roj-half-sun` → `RojHalfSun`). `De
 
 Server rendering matches `render(id)` from `@0xdolan/deq-core`. For rotation, dot scale, fills, layer colours or shape parameters, use `@0xdolan/deq-core` (`render`) or `@0xdolan/deq-exporters`.
 
-License: GPL-3.0-or-later. Example app: [`examples/react`](../../examples/react).
+License: GPL-3.0-or-later. Example app: [`examples/react`](https://github.com/kanilabs/deq/tree/main/examples/react).

@@ -45,9 +45,9 @@ getShape("kurdsh-sun"); // DeqError UNKNOWN_SHAPE: … Did you mean kurdish-sun?
 
 ## Reference
 
-- [API reference](../../docs/api/core.md) (generated)
-- [Output contract and golden fixtures](../../docs/decisions/0008-core-renderer-and-golden-fixtures.md)
-- [Shape spec guide](../../docs/design/shape-spec.md)
+- [API reference](https://github.com/kanilabs/deq/blob/main/docs/api/core.md) (generated)
+- [Output contract and golden fixtures](https://github.com/kanilabs/deq/blob/main/docs/decisions/0008-core-renderer-and-golden-fixtures.md)
+- [Shape spec guide](https://github.com/kanilabs/deq/blob/main/docs/design/shape-spec.md)
 
 ## Development
 

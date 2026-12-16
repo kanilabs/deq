@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Deq is pre-release. Until v1.0.0, only the latest commit on `main` receives security fixes. After v1.0.0, the latest minor release is supported.
+The latest minor release gets security fixes. Upgrade to it before you report a problem that an older version has.
 
 ## Reporting a vulnerability
 

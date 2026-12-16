@@ -14,6 +14,7 @@ Inkscape works in SVG, Deq's native format, so it keeps everything: layers, roun
 - **Layered SVG** keeps each part of a shape as an Inkscape layer. Export it from the [Studio](../guide/exporting.md) (format `svg-layered`) or with the command line: `deq render kurdish-sun --layered --out kurdish-sun.svg`.
 - **PDF** and **AI** exports keep the same layers as PDF layers.
 - **Download SVG** on an icon page gives a plain SVG without layers, which is fine for single-colour use.
+- **Every icon at once**: the Inkscape pack (`deq-for-inkscape-<version>.zip`) on the [Downloads page](https://kanilabs.github.io/deq/download/).
 
 Export at the default 24 px if you want to redraw on the grid: one pixel is then one grid unit.
 

@@ -14,6 +14,7 @@ Photoshop works in pixels, so choose the file by what you need to change later.
 - `psd` from the [Studio](../guide/exporting.md) has one pixel layer per shape layer, at each scale you tick under **Scales** (1× to 4×).
 - **PDF** keeps the shape as vectors. Placed in Photoshop it becomes a Smart Object that stays sharp when resized.
 - **PNG** is a single flat image.
+- **Every icon at once**: the Photoshop pack (`deq-for-photoshop-<version>.zip`) on the [Downloads page](https://kanilabs.github.io/deq/download/).
 
 ## Open
 

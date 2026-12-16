@@ -24,7 +24,8 @@ overrides:
   # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and the pattern-cache advisory
   # (DoS): ESLint 10.14 pins minimatch ^10, fixes are only in 11.0.8+. Remove when ESLint depends
   # on a patched minimatch.
-  "minimatch@>=7.0.0 <11.0.8": "11.0.9"
+  # GHSA-3924-r96c-gp9w needs 11.0.10.
+  "minimatch@>=7.0.0 <11.0.10": "11.0.10"
   # GHSA-37g9-w4hg-h9qr (high, DoS via pong responses), reached through happy-dom (tests only).
   # Remove when happy-dom depends on ws 8.23.0+.
   "ws@>=8.0.0 <8.23.0": "8.23.0"
@@ -37,6 +38,14 @@ overrides:
   # GHSA-qxr8-q827-836c (moderate): glob 13.0.5 to 14.0.5 skip braceExpandMax for `ignore`.
   # Reached through lighthouse > @sentry/node > @sentry/bundler-plugins. Remove when it uses 14.0.6+.
   "glob@>=13.0.5 <14.0.6": "14.0.6"
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (Windows command injection),
+  # reached through ESLint. Remove when ESLint depends on cross-spawn 7.1.1+.
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, reached through
+  # astro > svgo (build only). Remove when svgo depends on css-what 8.1.0+.
+  "css-what@>=2.0.0 <8.1.0": "8.1.0"
+  # GHSA-rfgr-cjwv-66j6, build and lint tools only. Remove when they resolve to 7.8.6+.
+  "semver@>=7.0.0 <7.8.6": "7.8.6"
 
 auditConfig:
   ignoreGhsas:
@@ -44,7 +53,3 @@ auditConfig:
     # (typescript-eslint, astro > unstorage > anymatch), never shipped to the site (ADR 0004).
     # Remove when a fixed picomatch is released; mirrored in ci.yml dependency review.
     - GHSA-fc5q-39xc-vjpf
-    # GHSA-ghv9-86vm-4v8m (cross-spawn, Windows batch-file injection): reached only by ESLint, a dev
-    # tool, and CI runs on Linux. The fix (7.1.0, 2026-11-28) is younger than minimumReleaseAge.
-    # Temporary: on 2026-12-05 replace this with a cross-spawn 7.1.x override; mirrored in ci.yml.
-    - GHSA-ghv9-86vm-4v8m
