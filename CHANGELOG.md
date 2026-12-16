@@ -5,12 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 
+- Download packs on every GitHub Release (ADR 0026): all fonts and one ZIP per font kind (static, variable, colour, web, Leet, TTX), the icons in each format (SVG with a sprite, Inkscape SVG, PDF, AI, EPS, PSD, PNG at four sizes, Figma SVG) and packs for Illustrator, Inkscape, Photoshop, CorelDRAW, Affinity, GIMP, Krita and Figma. Each pack has one file per icon and an all-icons file with one named layer per icon. Built by `just packs`.
+- Fonts: WOFF 1.0 files next to WOFF2 (with CSS fallbacks), TTX dumps of every font, and COLRv0 layers in the colour font.
+- Exporters: `layerNames` on a `SceneItem` names each cell's layer instead of `c1` to `cN`.
+- Website: a Downloads page for the version it was built from, Inkscape SVG, PDF, AI and EPS downloads on every icon page, and a footer with the version linked to its release.
+- GitHub Releases get a header (links, install commands, download table) and a footer (verification commands, licence) around the changelog section.
 - Docs check (`scripts/test/docs.test.ts`): tests fail on broken links in any Markdown file, on guides, website pages or packages missing from the READMEs and indexes, and on wrong counts or out-of-date status wording. `CONTRIBUTING.md` lists which docs each kind of change must update.
 
 ### Changed
 
+- Release ZIPs are named `deq-<pack>-<version>.zip` and hold one folder of the same name with a README, a VERSION file and the licence. `deq-icons-svg` and `deq-icons-png` keep their names; the fonts ZIP adds TTX and WOFF files.
 - README: install commands, a table of the website's pages, live version badges for every package and links to the downloads. The "pre-alpha" status and the phase roadmap are gone.
 - Docs: the Downloads page and the design-tool packs are linked from getting started, the tool guides (with Sorani and Kurmanji drafts) and the docs index, `deq-generator` is in the packages guide, and the command line guide covers the binaries and the Debian package.
 - Package READMEs use full links, so they work on npm.
@@ -20,26 +28,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Security
 
 - Rust: `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659).
-- Dev dependencies: cross-spawn is overridden to 7.1.1 (GHSA-ghv9-86vm-4v8m, no longer accepted, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f), css-what to 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff), semver to 7.8.6 (GHSA-rfgr-cjwv-66j6) and minimatch to 11.0.10 (GHSA-3924-r96c-gp9w); filelock is 4.4.1. None reach the published packages.
-
-## [1.1.0] - 2026-12-01
-
-### Added
-
-- Download packs on every GitHub Release (ADR 0026): all fonts and one ZIP per font kind (static, variable, colour, web, Leet, TTX), the icons in each format (SVG with a sprite, Inkscape SVG, PDF, AI, EPS, PSD, PNG at four sizes, Figma SVG) and packs for Illustrator, Inkscape, Photoshop, CorelDRAW, Affinity, GIMP, Krita and Figma. Each pack has one file per icon and an all-icons file with one named layer per icon. Built by `just packs`.
-- Fonts: WOFF 1.0 files next to WOFF2 (with CSS fallbacks), TTX dumps of every font, and COLRv0 layers in the colour font.
-- Exporters: `layerNames` on a `SceneItem` names each cell's layer instead of `c1` to `cN`.
-- Website: a Downloads page for the version it was built from, Inkscape SVG, PDF, AI and EPS downloads on every icon page, and a footer with the version linked to its release.
-- GitHub Releases get a header (links, install commands, download table) and a footer (verification commands, licence) around the changelog section.
-
-### Changed
-
-- Release ZIPs are named `deq-<pack>-<version>.zip` and hold one folder of the same name with a README, a VERSION file and the licence. `deq-icons-svg` and `deq-icons-png` keep their names; the fonts ZIP adds TTX and WOFF files.
-
-### Security
-
-- Dev dependencies: glob is overridden to 14.0.6 (GHSA-qxr8-q827-836c, through lighthouse). GHSA-ghv9-86vm-4v8m in cross-spawn (ESLint only, Windows only) is accepted until its fix passes the 7-day release age on 2026-12-05.
-- Dev dependencies: minimatch is overridden to 11.0.9 (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, through ESLint), ws to 8.23.0 (GHSA-37g9-w4hg-h9qr, through happy-dom) and terser to 5.51.4 (GHSA-6jpm-p5cq-9q44, through vite). None reach the published packages.
+- Dev dependencies: cross-spawn is overridden to 7.1.1 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f), css-what to 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) and semver to 7.8.6 (GHSA-rfgr-cjwv-66j6); filelock is 4.4.1. None reach the published packages.
+- Dev dependencies: glob is overridden to 14.0.6 (GHSA-qxr8-q827-836c, through lighthouse).
+- Dev dependencies: minimatch is overridden to 11.0.10 (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w, through ESLint), ws to 8.23.0 (GHSA-37g9-w4hg-h9qr, through happy-dom) and terser to 5.51.4 (GHSA-6jpm-p5cq-9q44, through vite). None reach the published packages.
+- Security review of the changes since 1.0.1 in `docs/security/review-2026-12.md`.
 
 ## [1.0.1] - 2026-11-29
 
