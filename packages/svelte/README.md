@@ -30,4 +30,4 @@ Components are named after the catalog id (`roj-half-sun` → `RojHalfSun`). `De
 
 For rotation, dot scale, fills, layer colours or shape parameters, use `@0xdolan/deq-core` (`render`) or `@0xdolan/deq-exporters`.
 
-License: GPL-3.0-or-later. Example app: [`examples/svelte`](../../examples/svelte).
+License: GPL-3.0-or-later. Example app: [`examples/svelte`](https://github.com/kanilabs/deq/tree/main/examples/svelte).

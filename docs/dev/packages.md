@@ -16,6 +16,7 @@ All packages share one version number and are licensed under GPL-3.0-or-later.
 | `@0xdolan/deq-svelte`               | One Svelte component per shape                                 |
 | `@0xdolan/deq-elements`             | The `<deq-icon>` custom element, also as a CDN bundle with SRI |
 | `@0xdolan/deq-exporters`            | 23 export formats: SVG, PDF, AI, PSD, PNG, ICO and more        |
+| `@0xdolan/deq-generator`            | Deq Leet text and seeded patterns                              |
 | `@0xdolan/deq-cli`                  | The `deq` command for Node.js                                  |
 | `deq-shapes` (PyPI)                 | The Python port and `deq` command                              |
 | `deq-shapes`, `deq-cli` (crates.io) | The Rust port and `deq` command                                |

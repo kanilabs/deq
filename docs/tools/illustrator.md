@@ -13,6 +13,7 @@ sidebar:
 - **PDF** has the same layers.
 - `svg-layered` has one named group per shape layer.
 - **Download SVG** on an icon page gives a plain SVG.
+- **Every icon at once**: the Illustrator pack (`deq-for-illustrator-<version>.zip`) on the [Downloads page](https://kanilabs.github.io/deq/download/).
 
 ## Open
 

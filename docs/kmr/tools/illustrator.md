@@ -15,6 +15,7 @@ sidebar:
 - **PDF** heman qatan heye.
 - `svg-layered` ji bo her qateke şiklê komeke binavkirî heye.
 - **SVG daxe** li ser rûpela îkonê SVGyeke hêsan dide.
+- **Hemû îkon bi hev re**: paketa Illustrator (`deq-for-illustrator-<version>.zip`) li ser [Rûpela Daxistinê](https://kanilabs.github.io/deq/kmr/download/).
 
 ## Vekirin
 

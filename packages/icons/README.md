@@ -44,6 +44,6 @@ Invalid options throw `DeqError` with code `INVALID_OPTIONS`. For rotation, dot 
 <svg width="24" height="24"><use href="/sprite.svg#deq-roj-half-sun" /></svg>
 ```
 
-CDN links with SRI: [docs/cdn.md](../../docs/cdn.md).
+CDN links with SRI: [docs/cdn.md](https://github.com/kanilabs/deq/blob/main/docs/cdn.md).
 
 License: GPL-3.0-or-later.

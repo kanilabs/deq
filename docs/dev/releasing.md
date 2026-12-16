@@ -64,7 +64,7 @@ Pre-releases go to the `next` dist-tag on npm and are marked as pre-releases on 
 ## A release
 
 1. Branch `release/x.y.z` off `develop`.
-2. Run `just version x.y.z`, move the `[Unreleased]` changelog entries under `## [x.y.z] - YYYY-MM-DD` and add its link at the bottom.
+2. Check that the daily audit is green, and read `README.md`, `SECURITY.md`, `docs/index.md`, the package READMEs and `docs/guide/` against the changelog ([keeping the docs current](../../CONTRIBUTING.md#keeping-the-docs-current)). Then run `just version x.y.z`, move the `[Unreleased]` changelog entries under `## [x.y.z] - YYYY-MM-DD` and add its link at the bottom.
 3. Open a pull request into `main`. The Release workflow runs on it as a dry run: it builds and tests everything, installs the `.deb` packages and runs every registry's dry run, and publishes nothing. (It can also be run by hand from the Actions tab once it is on `main`.)
 4. Merge the pull request with a merge commit once CI and the dry run pass.
 5. Tag the merge commit with a signed, annotated tag and push it:
@@ -88,6 +88,8 @@ The registries trust the Release workflow through OpenID Connect ([trusted publi
 
 - **PyPI**: add a pending publisher for `deq-shapes` before the first release.
 - **npm** and **crates.io**: trusted publishing is configured on a package that already exists. For the first release only, store a granular `NPM_TOKEN` and a `CARGO_REGISTRY_TOKEN` as secrets of the `release` environment; the workflow uses them when they are set. After the first release, add the trusted publisher to each package and delete both secrets.
+
+If a publish fails with a 403 from crates.io or a 404 on `PUT` from npm, the stored token has expired or lacks access (npm reports missing access as "not found"). Set up the trusted publisher and delete the secret, or replace the token, then re-run the failed jobs.
 
 npm trusted publishing needs npm 11.5.1 or later, which the workflow checks.
 

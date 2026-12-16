@@ -2,7 +2,7 @@
 
 <img src="https://kanilabs.github.io/deq/brand/banner.png" width="640" height="160" alt="Deq · دەق: the Dot rosette logo, traditional Kurdish tattoo shapes as an open, parametric design system.">
 
-Deq Leet writes text as deq motifs, and the pattern generator builds seeded bands, grids, rosettes and borders. The output is SVG with one layer per character or motif, and the Python and Rust ports match it byte for byte ([ADR 0015](../../docs/decisions/0015-deq-leet-and-pattern-generator.md)).
+Deq Leet writes text as deq motifs, and the pattern generator builds seeded bands, grids, rosettes and borders. The output is SVG with one layer per character or motif, and the Python and Rust ports match it byte for byte ([ADR 0015](https://github.com/kanilabs/deq/blob/main/docs/decisions/0015-deq-leet-and-pattern-generator.md)).
 
 ```ts
 import { decodeLeet, leet, pattern } from "@0xdolan/deq-generator";
@@ -31,7 +31,7 @@ Every core render option applies as well, except `rotation`, `flipX`, `flipY`, `
 
 `decodeLeet(svg, renderOptions)` reads basic output back to `{ text, script, unmatched }`. Pass the render options used to make the SVG. Glyphs it cannot match read as U+FFFD.
 
-The tables live in `spec/leet/` and are drawn in [`docs/design/leet-chart.svg`](../../docs/design/leet-chart.svg).
+The tables live in `spec/leet/` and are drawn in [`docs/design/leet-chart.svg`](https://github.com/kanilabs/deq/blob/main/docs/design/leet-chart.svg).
 
 ## Patterns
 

@@ -9,6 +9,7 @@ Deq turns traditional Kurdish tattoo (deq) motifs into an open, parametric desig
 - **Gitflow**: work on `feature/*` (or `fix/*`, `docs/*`, `chore/*`) off `develop`, PR into `develop` with green CI. `release/x.y.z` and `hotfix/x.y.z` merge into `main` and back into `develop`. Pushing is allowed; ask before force-pushing, deleting branches or tags, publishing packages, or weakening repository settings.
 - **Security first**: follow `.claude/skills/deq-security/SKILL.md` for every change.
 - **One phase at a time**: implement only the requested phase; ask about anything ambiguous.
+- **Docs ship with the change**: in the same PR, update every README, guide, translation draft and website page that describes what changed, using the table in `CONTRIBUTING.md` ("Keeping the docs current"). `scripts/test/docs.test.ts` enforces links, indexes, package and page lists, counts and status wording; read the text yourself too. Never write a version or release status by hand in a README.
 - **Keep these rules current**: at the end of each phase or change request, update this file, the skills in `.claude/skills/` and `CHANGELOG.md` (Unreleased).
 
 ## Commands

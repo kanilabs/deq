@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Docs check (`scripts/test/docs.test.ts`): tests fail on broken links in any Markdown file, on guides, website pages or packages missing from the READMEs and indexes, and on wrong counts or out-of-date status wording. `CONTRIBUTING.md` lists which docs each kind of change must update.
+
+### Changed
+
+- README: install commands, a table of the website's pages, live version badges for every package and links to the downloads. The "pre-alpha" status and the phase roadmap are gone.
+- Docs: the Downloads page and the design-tool packs are linked from getting started, the tool guides (with Sorani and Kurmanji drafts) and the docs index, `deq-generator` is in the packages guide, and the command line guide covers the binaries and the Debian package.
+- Package READMEs use full links, so they work on npm.
+
 ### Security
 
 - Rust: `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659).

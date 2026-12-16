@@ -115,6 +115,6 @@ Inkscape 1.4 and later show the layers of `svg-layered`, `pdf` and `ai` files; C
 - CMYK is a naive conversion (`K = 1 − max(R, G, B)`), not a colour-managed one.
 - PSD and raster outputs are pixel images: export at the size you need with `scales`.
 
-See [ADR 0009](../../docs/decisions/0009-exporters.md) for the design.
+See [ADR 0009](https://github.com/kanilabs/deq/blob/main/docs/decisions/0009-exporters.md) for the design.
 
 License: GPL-3.0-or-later.

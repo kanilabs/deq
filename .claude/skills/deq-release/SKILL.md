@@ -25,7 +25,8 @@ description: Gitflow, commit, versioning, changelog and release procedure for De
 ## Versioning
 
 - One SemVer version shared by all npm, PyPI and crates.io packages, fonts and assets. Pre-releases: `-alpha.N`, `-beta.N`, `-rc.N`.
-- Update `CHANGELOG.md` (Keep a Changelog) under `[Unreleased]` in every PR.
+- Update `CHANGELOG.md` (Keep a Changelog) under `[Unreleased]` in every PR, and the READMEs, guides and website text listed in `CONTRIBUTING.md` ("Keeping the docs current").
+- Before a release, read `README.md`, `SECURITY.md`, `docs/index.md`, the package READMEs and `docs/guide/` against the changelog section, and check that the daily audit is green and that the registry credentials work.
 - Before a minor or major release, rerun the audits in `docs/audits/` and add a dated security review in `docs/security/` (ADR 0025).
 
 ## Permissions

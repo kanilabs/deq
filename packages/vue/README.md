@@ -32,4 +32,4 @@ Components are named after the catalog id (`roj-half-sun` → `RojHalfSun`). `De
 
 Props are camelCase in script and kebab-case in templates (`stroke-width`, `absolute-stroke-width`). For rotation, dot scale, fills, layer colours or shape parameters, use `@0xdolan/deq-core` (`render`) or `@0xdolan/deq-exporters`.
 
-License: GPL-3.0-or-later. Example app: [`examples/vue`](../../examples/vue).
+License: GPL-3.0-or-later. Example app: [`examples/vue`](https://github.com/kanilabs/deq/tree/main/examples/vue).
