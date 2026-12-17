@@ -9,7 +9,7 @@ The pattern generator arranges Deq motifs from a seed. The same seed and setting
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/generate-en-dark.webp" />
-  <img src="../../apps/site/public/screens/generate-en-light.webp" alt="The pattern generator with a band of mirrored Deq motifs and its settings." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/generate-en-light.webp" alt="The pattern generator with a band of mirrored Deq motifs and its settings." width="1280" loading="lazy" />
 </picture>
 
 ## Kinds

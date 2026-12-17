@@ -9,7 +9,7 @@ Deq comes with two font families. **Deq Icons** has every shape as a glyph, in a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/fonts-en-dark.webp" />
-  <img src="../../apps/site/public/screens/fonts-en-light.webp" alt="The Fonts page with the static, variable and colour icon fonts and the weight slider." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/fonts-en-light.webp" alt="The Fonts page with the static, variable and colour icon fonts and the weight slider." width="1280" loading="lazy" />
 </picture>
 
 ## Which font

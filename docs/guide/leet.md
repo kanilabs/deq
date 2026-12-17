@@ -9,7 +9,7 @@ Deq Leet writes each letter, digit and punctuation mark as a Deq motif. It cover
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/leet-en-dark.webp" />
-  <img src="../../apps/site/public/screens/leet-en-light.webp" alt="The Leet page with the text Roj baş written in Deq motifs, the level and script controls and the preview." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/leet-en-light.webp" alt="The Leet page with the text Roj baş written in Deq motifs, the level and script controls and the preview." width="1280" loading="lazy" />
 </picture>
 
 ## Levels

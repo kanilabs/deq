@@ -11,7 +11,7 @@ Deq bi du malbatên fontan tê. **Deq Icons** her şiklî wek glîfekê digire, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/fonts-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/fonts-en-light.webp" alt="Rûpela Fontan bi fontên îkonan ên sabît, guhêrbar û rengîn û şemitoka stûriyê." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/fonts-en-light.webp" alt="Rûpela Fontan bi fontên îkonan ên sabît, guhêrbar û rengîn û şemitoka stûriyê." width="1280" loading="lazy" />
 </picture>
 
 ## Kîjan font

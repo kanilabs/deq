@@ -9,7 +9,7 @@ Deq turns traditional Kurdish tattoo motifs (deq) into open icons, fonts and too
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/home-en-dark.webp" />
-  <img src="../../apps/site/public/screens/home-en-light.webp" alt="The Deq home page with the menu, the search field and the featured shapes." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/home-en-light.webp" alt="The Deq home page with the menu, the search field and the featured shapes." width="1280" loading="lazy" />
 </picture>
 
 ## Find a motif
@@ -18,14 +18,14 @@ Open [Icons](https://kanilabs.github.io/deq/icons/) to see every shape. Type in 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/icons-en-dark.webp" />
-  <img src="../../apps/site/public/screens/icons-en-light.webp" alt="The icon list with the filter field, the category menu and a grid of shapes." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/icons-en-light.webp" alt="The icon list with the filter field, the category menu and a grid of shapes." width="1280" loading="lazy" />
 </picture>
 
 Each shape has its own page with a preview, its names in three languages, its tags, parameters and font code point, a **Download SVG** button, the same icon in other formats (Inkscape SVG, PDF, AI and EPS) and a **Usage** example.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/icon-en-dark.webp" />
-  <img src="../../apps/site/public/screens/icon-en-light.webp" alt="The Kurdish Sun icon page with its preview, names, details and usage code." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/icon-en-light.webp" alt="The Kurdish Sun icon page with its preview, names, details and usage code." width="1280" loading="lazy" />
 </picture>
 
 ## Use it in a project

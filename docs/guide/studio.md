@@ -9,7 +9,7 @@ The [Studio](https://kanilabs.github.io/deq/studio/) is a canvas for Deq shapes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/studio-en-dark.webp" />
-  <img src="../../apps/site/public/screens/studio-en-light.webp" alt="The Studio with the toolbar at the top, the shape library on the left, four shapes on the canvas and the inspector on the right." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/studio-en-light.webp" alt="The Studio with the toolbar at the top, the shape library on the left, four shapes on the canvas and the inspector on the right." width="1280" loading="lazy" />
 </picture>
 
 ## The screen

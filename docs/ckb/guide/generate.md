@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/generate-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/generate-en-light.webp" alt="دروستکەری نەخش بە پشتێنێک لە نەخشە ئاوێنەییەکانی دەق و ڕێکخستنەکانی." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/generate-en-light.webp" alt="دروستکەری نەخش بە پشتێنێک لە نەخشە ئاوێنەییەکانی دەق و ڕێکخستنەکانی." width="1280" loading="lazy" />
 </picture>
 
 ## جۆرەکان

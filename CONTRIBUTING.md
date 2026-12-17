@@ -53,7 +53,9 @@ A change is finished when the pages that describe it are updated **in the same p
 
 READMEs of published packages are shown on npm, PyPI and crates.io, so they use full `https://` links. Don't write a version or a release status by hand in a README: use the registry badges or link to the changelog.
 
-`scripts/test/docs.test.ts` runs with `pnpm test` and in CI. It fails on broken links, guides, website pages or packages missing from the READMEs and indexes, wrong shape and format counts, unknown `just` recipes and out-of-date status wording. It cannot tell whether the text is right, so read the pages you touched.
+In Markdown, give an `<img>` a `width` but no `height`: GitHub shrinks the width to fit the page and keeps the height, which squashes the image.
+
+`scripts/test/docs.test.ts` runs with `pnpm test` and in CI. It fails on broken links, guides, website pages or packages missing from the READMEs and indexes, wrong shape and format counts, unknown `just` recipes, images with a fixed height and out-of-date status wording. It cannot tell whether the text is right, so read the pages you touched.
 
 ## Code standards
 
