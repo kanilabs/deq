@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/studio-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/studio-en-light.webp" alt="Stûdyo bi amûran li jor, pirtûkxaneya şiklan li çepê, çar şikl li ser kanvasê û kontrolker li rastê." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/studio-en-light.webp" alt="Stûdyo bi amûran li jor, pirtûkxaneya şiklan li çepê, çar şikl li ser kanvasê û kontrolker li rastê." width="1280" loading="lazy" />
 </picture>
 
 ## Ekran

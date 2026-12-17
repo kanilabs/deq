@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/shape-editor-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/shape-editor-en-light.webp" alt="دەستکاریکەری شێوە بە ئەڵقەیەک و ڕیزێکی بازنەیی لە هێڵ لەسەر تۆڕی ٢٤ یەکەیی، لیستی بەشەکان و ئامرازەکانی شێوە." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/shape-editor-en-light.webp" alt="دەستکاریکەری شێوە بە ئەڵقەیەک و ڕیزێکی بازنەیی لە هێڵ لەسەر تۆڕی ٢٤ یەکەیی، لیستی بەشەکان و ئامرازەکانی شێوە." width="1280" loading="lazy" />
 </picture>
 
 ## دروستکردنی شێوەیەک

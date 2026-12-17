@@ -70,6 +70,16 @@ describe("docs", () => {
     expect(broken).toEqual([]);
   });
 
+  // GitHub caps an image's width at the page but keeps a fixed height, which squashes it.
+  it("sets only the width of images", () => {
+    const fixed = MARKDOWN.flatMap((file) =>
+      [...withoutCode(read(file)).matchAll(/<img\b[^>]*>/g)]
+        .filter(([tag]) => /\sheight=/.test(tag))
+        .map(([tag]) => `${file}: ${tag}`),
+    );
+    expect(fixed).toEqual([]);
+  });
+
   it("does not describe Deq as unreleased", () => {
     const stale =
       /pre-alpha|\bpre-release\. Until|not (?:yet )?published yet|\bPlaceholder\b|planned for Phase|Phase \d+ of \d+|\| Unreleased/i;

@@ -9,7 +9,7 @@ The [Flag](https://kanilabs.github.io/deq/flag/) page draws the flag of Kurdista
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/flag-en-dark.webp" />
-  <img src="../../apps/site/public/screens/flag-en-light.webp" alt="The Flag page with the flag, its four colours and the contrast table." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/flag-en-light.webp" alt="The Flag page with the flag, its four colours and the contrast table." width="1280" loading="lazy" />
 </picture>
 
 ## On the page

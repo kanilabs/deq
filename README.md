@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg" />
-  <img src="assets/brand/banner.svg" width="1280" height="320" alt="Deq · دەق: the Dot rosette logo, a yellow ring with eight green dots, beside the words Traditional Kurdish tattoo shapes as an open, parametric design system." />
+  <img src="assets/brand/banner.svg" width="1280" alt="Deq · دەق: the Dot rosette logo, a yellow ring with eight green dots, beside the words Traditional Kurdish tattoo shapes as an open, parametric design system." />
 </picture>
 
 # Deq · دەق
@@ -18,7 +18,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="apps/site/public/screens/studio-en-dark.webp" />
-  <img src="apps/site/public/screens/studio-en-light.webp" alt="The Deq Studio with the shape library, four Deq motifs on the canvas and the inspector." width="1280" height="800" />
+  <img src="apps/site/public/screens/studio-en-light.webp" alt="The Deq Studio with the shape library, four Deq motifs on the canvas and the inspector." width="1280" />
 </picture>
 
 ## Table of contents
@@ -54,9 +54,9 @@ Deq (Kurdish: دەق, also called _xal_) is the traditional tattoo art of the Ku
 
 ### In motion
 
-| Studio                                                                                                                                                    | Deq Leet                                                                                                                                             | Patterns                                                                                                                                                                      |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="apps/site/public/clips/studio.gif" width="800" height="450" alt="The Studio: four shapes selected in turn, nudged left and the move undone." /> | <img src="apps/site/public/clips/leet.gif" width="800" height="450" alt="Deq Leet: typing Roj baş, Kurdistan turns each letter into a deq motif." /> | <img src="apps/site/public/clips/patterns.gif" width="800" height="450" alt="The pattern generator cycling through a band, a grid, a rosette and a border with new seeds." /> |
+| Studio                                                                                                                                       | Deq Leet                                                                                                                                | Patterns                                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="apps/site/public/clips/studio.gif" width="800" alt="The Studio: four shapes selected in turn, nudged left and the move undone." /> | <img src="apps/site/public/clips/leet.gif" width="800" alt="Deq Leet: typing Roj baş, Kurdistan turns each letter into a deq motif." /> | <img src="apps/site/public/clips/patterns.gif" width="800" alt="The pattern generator cycling through a band, a grid, a rosette and a border with new seeds." /> |
 
 ## Install
 
