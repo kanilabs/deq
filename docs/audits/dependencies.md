@@ -28,6 +28,7 @@ Most of the npm tree is build and test tooling (Astro, Starlight, Playwright, Vi
 - `pnpm audit`, `pip-audit`, `cargo deny check advisories`, OSV-Scanner and Trivy: 0 findings.
 - **Accepted:** GHSA-fc5q-39xc-vjpf, a ReDoS in picomatch ≤ 4.0.7. There is no patched release (checked 2026-11-28). It is reached only by build tools and never shipped.
 - **Fixed in December 2026**, after the audit: cross-spawn 7.1.1, css-what 8.1.0, semver 7.8.6 and minimatch 11.0.10 by override (build and lint tools only), filelock 4.4.1 (pip-audit's cache) and `serde_json` 1.0.157 in the Rust crates (RUSTSEC-2026-0649, -0650 and -0659). The earlier exception for GHSA-ghv9-86vm-4v8m is removed.
+- **Fixed by override (2026-12-16):** GHSA-p4f5-76q4-ffq7 in vite 8.3.5 (through `@astrojs/svelte`, development server only), overridden to 8.3.8.
 - **Fixed by override:** GHSA-qxr8-q827-836c in glob 13.0.5 to 14.0.5 (through lighthouse), overridden to 14.0.6.
 
 ## Licences
