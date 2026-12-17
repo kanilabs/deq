@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+
+- Dev dependencies: vite is overridden to 8.3.8 (GHSA-p4f5-76q4-ffq7, through `@astrojs/svelte`). It does not reach the published packages.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
