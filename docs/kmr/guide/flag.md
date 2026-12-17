@@ -11,7 +11,7 @@ Rûpela [Ala](https://kanilabs.github.io/deq/kmr/flag/) alaya Kurdistanê li gor
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/flag-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/flag-en-light.webp" alt="Rûpela Alayê bi alayê, çar rengên wê û tabloya kontrastê." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/flag-en-light.webp" alt="Rûpela Alayê bi alayê, çar rengên wê û tabloya kontrastê." width="1280" loading="lazy" />
 </picture>
 
 ## Li ser rûpelê

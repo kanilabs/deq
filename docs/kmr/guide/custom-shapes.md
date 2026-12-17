@@ -11,7 +11,7 @@ Ji bilî katalogê, Stûdyo **Şiklên min** digire: motîfên ku tu di edîtora
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/shape-editor-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/shape-editor-en-light.webp" alt="Edîtora şiklan bi xelekekê û rêzeke dorhêlî ya xetan li ser tora 24 yekîneyî, lîsteya beşan û amûrên şiklî." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/shape-editor-en-light.webp" alt="Edîtora şiklan bi xelekekê û rêzeke dorhêlî ya xetan li ser tora 24 yekîneyî, lîsteya beşan û amûrên şiklî." width="1280" loading="lazy" />
 </picture>
 
 ## Şiklekî çêke

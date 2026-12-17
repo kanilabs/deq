@@ -9,7 +9,7 @@ Besides the catalog, the Studio keeps **My shapes**: motifs you draw in the shap
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/shape-editor-en-dark.webp" />
-  <img src="../../apps/site/public/screens/shape-editor-en-light.webp" alt="The shape editor with a ring and a radial array of lines on the 24-unit grid, the part list and the shape tools." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/shape-editor-en-light.webp" alt="The shape editor with a ring and a radial array of lines on the 24-unit grid, the part list and the shape tools." width="1280" loading="lazy" />
 </picture>
 
 ## Make a shape

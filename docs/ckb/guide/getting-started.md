@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/home-ckb-dark.webp" />
-  <img src="../../../apps/site/public/screens/home-ckb-light.webp" alt="پەڕەی سەرەتای دەق بە لیستی سەرەوە، خانەی گەڕان و شێوە دیارەکان." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/home-ckb-light.webp" alt="پەڕەی سەرەتای دەق بە لیستی سەرەوە، خانەی گەڕان و شێوە دیارەکان." width="1280" loading="lazy" />
 </picture>
 
 ## دۆزینەوەی نەخشێک
@@ -20,14 +20,14 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/icons-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/icons-en-light.webp" alt="لیستی ئایکۆنەکان بە خانەی پاڵاوتن، لیستی پۆلەکان و تۆڕێک لە شێوەکان." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/icons-en-light.webp" alt="لیستی ئایکۆنەکان بە خانەی پاڵاوتن، لیستی پۆلەکان و تۆڕێک لە شێوەکان." width="1280" loading="lazy" />
 </picture>
 
 هەر شێوەیەک پەڕەی خۆی هەیە: پێشبینین، ناوەکانی بە سێ زمان، تاگەکان، پارامەترەکان و **خاڵی کۆدی فۆنت**، دوگمەی **داگرتنی SVG** و نموونەیەکی **بەکارهێنان**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/icon-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/icon-en-light.webp" alt="پەڕەی ئایکۆنی خۆری کوردی بە پێشبینین، ناوەکان، وردەکاری و کۆدی بەکارهێنان." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/icon-en-light.webp" alt="پەڕەی ئایکۆنی خۆری کوردی بە پێشبینین، ناوەکان، وردەکاری و کۆدی بەکارهێنان." width="1280" loading="lazy" />
 </picture>
 
 ## بەکارهێنان لە پرۆژەیەکدا

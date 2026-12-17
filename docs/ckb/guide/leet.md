@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/leet-ckb-dark.webp" />
-  <img src="../../../apps/site/public/screens/leet-ckb-light.webp" alt="پەڕەی لیت بە دەقی «ڕۆژ باش» کە بە نەخشەکانی دەق نووسراوە، کۆنترۆڵەکانی ئاست و ئەلفوبێ و پێشبینین." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/leet-ckb-light.webp" alt="پەڕەی لیت بە دەقی «ڕۆژ باش» کە بە نەخشەکانی دەق نووسراوە، کۆنترۆڵەکانی ئاست و ئەلفوبێ و پێشبینین." width="1280" loading="lazy" />
 </picture>
 
 ## ئاستەکان

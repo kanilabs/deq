@@ -11,7 +11,7 @@ Deq Leet her tîp, hejmar û nîşaneya xalbendiyê wek motîfeke Deqê dinivîs
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/leet-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/leet-en-light.webp" alt="Rûpela Leetê bi nivîsa Roj baş ku bi motîfên Deqê hatiye nivîsandin, kontrolên ast û alfabeyê û pêşdîtin." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/leet-en-light.webp" alt="Rûpela Leetê bi nivîsa Roj baş ku bi motîfên Deqê hatiye nivîsandin, kontrolên ast û alfabeyê û pêşdîtin." width="1280" loading="lazy" />
 </picture>
 
 ## Ast

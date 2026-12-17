@@ -9,7 +9,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../apps/site/public/screens/studio-export-en-dark.webp" />
-  <img src="../../apps/site/public/screens/studio-export-en-light.webp" alt="The Export dialog over the Studio, with the format menu, the choice of shapes and the Download button." width="1280" height="800" loading="lazy" />
+  <img src="../../apps/site/public/screens/studio-export-en-light.webp" alt="The Export dialog over the Studio, with the format menu, the choice of shapes and the Download button." width="1280" loading="lazy" />
 </picture>
 
 ## Steps
