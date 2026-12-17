@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/generate-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/generate-en-light.webp" alt="Çêkerê nexşan bi bendeke ji motîfên Deqê yên neynikî û mîhengên wê." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/generate-en-light.webp" alt="Çêkerê nexşan bi bendeke ji motîfên Deqê yên neynikî û mîhengên wê." width="1280" loading="lazy" />
 </picture>
 
 ## Cure

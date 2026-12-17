@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- README, guides and package READMEs: images keep their proportions on GitHub and npm instead of being squashed on narrow pages.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

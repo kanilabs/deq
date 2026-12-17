@@ -70,3 +70,9 @@
   max-width: 100%;
   height: auto;
 }
+
+/* Screenshots in the docs set only a width (a fixed height is squashed on GitHub), so reserve
+   their space here. They are all 1280 by 800. */
+.sl-markdown-content img[src*="/screens/"] {
+  aspect-ratio: 16 / 10;
+}

@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/studio-ckb-dark.webp" />
-  <img src="../../../apps/site/public/screens/studio-ckb-light.webp" alt="ستۆدیۆ بە ئامرازەکان لە سەرەوە، کتێبخانەی شێوەکان لە لایەکەوە، چوار شێوە لەسەر تابلۆ و پشکنەر لە لاکەی ترەوە." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/studio-ckb-light.webp" alt="ستۆدیۆ بە ئامرازەکان لە سەرەوە، کتێبخانەی شێوەکان لە لایەکەوە، چوار شێوە لەسەر تابلۆ و پشکنەر لە لاکەی ترەوە." width="1280" loading="lazy" />
 </picture>
 
 ## شاشەکە

@@ -11,7 +11,7 @@ sidebar:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../../apps/site/public/screens/fonts-en-dark.webp" />
-  <img src="../../../apps/site/public/screens/fonts-en-light.webp" alt="پەڕەی فۆنتەکان بە فۆنتە جێگیر، گۆڕاو و ڕەنگاوڕەنگەکانی ئایکۆن و خلیسکێنەری ئەستووری." width="1280" height="800" loading="lazy" />
+  <img src="../../../apps/site/public/screens/fonts-en-light.webp" alt="پەڕەی فۆنتەکان بە فۆنتە جێگیر، گۆڕاو و ڕەنگاوڕەنگەکانی ئایکۆن و خلیسکێنەری ئەستووری." width="1280" loading="lazy" />
 </picture>
 
 ## کام فۆنت
